@@ -1,0 +1,4151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HASSAAN VARIETY STORE — Digital Khata</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+/* Brand Colors - Royal Blue & Orange Theme */
+--primary:#1E3A8A;--primary-medium:#2563EB;--primary-light:#3B82F6;--primary-sky:#60A5FA;
+--secondary:#F97316;--secondary-light:#FB923C;--secondary-dark:#C2410C;
+--success:#00d4aa;--warning:#ffa500;--danger:#ff4757;
+--dark-bg:#0a1628;--mid-bg:#111d36;--light-bg:#1a2744;
+--card-bg:rgba(30,58,138,0.25);--card-border:rgba(59,130,246,0.25);
+--text-primary:#ffffff;--text-secondary:rgba(255,255,255,0.7);
+--radius:16px;--radius-lg:24px;
+--shadow:0 8px 32px rgba(0,0,0,0.4);--shadow-orange:0 4px 15px rgba(249,115,22,0.4);
+--font-en:'Poppins',sans-serif;--font-ur:'Noto Nastaliq Urdu',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-en);background:linear-gradient(135deg,#0a1628 0%,#111d36 40%,#1a2744 70%,#0f172a 100%);background-attachment:fixed;color:var(--text-primary);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body.rtl{direction:rtl;font-family:var(--font-ur);}
+body.rtl .sidebar{left:auto;right:0;border-right:none;border-left:1px solid var(--card-border);}
+body.rtl .main-content{margin-left:0;margin-right:250px;}
+@media(max-width:768px){body.rtl .main-content{margin-right:0;}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:rgba(30,58,138,0.2);}
+::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--secondary-light);}
+
+/* Sidebar */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;background:linear-gradient(180deg,rgba(30,58,138,0.95) 0%,rgba(17,29,54,0.98) 100%);backdrop-filter:blur(20px);border-right:1px solid var(--card-border);z-index:100;display:flex;flex-direction:column;transition:transform .3s ease;}
+.sidebar-header{padding:18px 16px;text-align:center;border-bottom:1px solid var(--card-border);background:rgba(30,58,138,0.3);}
+.sidebar-header .sidebar-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--primary-sky);margin-bottom:6px;}
+.sidebar-header h2{font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--secondary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;}
+.sidebar-header .urdu-name{font-family:var(--font-ur);font-size:13px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.sidebar-nav{flex:1;overflow-y:auto;padding:10px 0;}
+.nav-item{display:flex;align-items:center;padding:12px 20px;cursor:pointer;transition:all .2s;color:var(--text-secondary);font-size:14px;gap:12px;border-left:3px solid transparent;}
+.nav-item:hover{background:rgba(249,115,22,0.1);color:var(--text-primary);}
+.nav-item.active{background:rgba(249,115,22,0.15);color:var(--secondary);border-left-color:var(--secondary);}
+.nav-item .nav-icon{font-size:18px;width:24px;text-align:center;}
+.sidebar-footer{padding:15px;border-top:1px solid var(--card-border);font-size:10px;color:var(--primary-sky);text-align:center;}
+
+/* Main */
+.main-content{margin-left:250px;min-height:100vh;padding:20px;padding-bottom:80px;}
+
+/* Mobile nav */
+.mobile-header{display:none;position:fixed;top:0;left:0;right:0;height:56px;background:linear-gradient(90deg,rgba(30,58,138,0.95) 0%,rgba(17,29,54,0.98) 100%);backdrop-filter:blur(20px);z-index:99;padding:0 16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--card-border);}
+.mobile-header h1{font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--secondary),var(--secondary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:64px;background:linear-gradient(90deg,rgba(30,58,138,0.98) 0%,rgba(17,29,54,0.99) 100%);backdrop-filter:blur(20px);border-top:1px solid var(--card-border);z-index:100;justify-content:space-around;align-items:center;padding:0 4px;}
+.bottom-nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 8px;font-size:10px;color:var(--text-secondary);transition:color .2s;min-width:50px;}
+.bottom-nav-item.active{color:var(--secondary);}
+.bottom-nav-item .bnav-icon{font-size:20px;}
+
+@media(max-width:768px){
+.sidebar{transform:translateX(-100%);width:280px;z-index:200;}
+.sidebar.open{transform:translateX(0);}
+.main-content{margin-left:0;padding:16px;padding-top:72px;padding-bottom:80px;}
+.mobile-header{display:flex;}
+.bottom-nav{display:flex;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,0.7);z-index:150;}
+.overlay.show{display:block;}
+}
+
+/* Cards */
+.glass-card{background:linear-gradient(135deg,rgba(30,58,138,0.2) 0%,rgba(37,99,235,0.15) 100%);backdrop-filter:blur(20px);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;transition:transform .2s,box-shadow .2s;}
+.glass-card:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(30,58,138,0.3);border-color:var(--primary-sky);}
+
+/* Summary Cards */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+.stat-card{border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid transparent;}
+.stat-card:hover{transform:scale(1.03);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+.stat-card .stat-icon{font-size:28px;margin-bottom:8px;}
+.stat-card .stat-value{font-size:28px;font-weight:700;margin-bottom:4px;}
+.stat-card .stat-label{font-size:12px;opacity:.85;}
+.stat-card::after{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);pointer-events:none;}
+
+/* Brand color gradients for stat cards */
+.stat-grad-1{background:linear-gradient(135deg,#1E3A8A,#2563EB);border-color:rgba(96,165,250,0.3);}
+.stat-grad-2{background:linear-gradient(135deg,#F97316,#FB923C);border-color:rgba(251,146,60,0.3);}
+.stat-grad-3{background:linear-gradient(135deg,#059669,#10B981);border-color:rgba(16,185,129,0.3);}
+.stat-grad-4{background:linear-gradient(135deg,#C2410C,#F97316);border-color:rgba(249,115,22,0.3);}
+.stat-grad-5{background:linear-gradient(135deg,#2563EB,#3B82F6);border-color:rgba(59,130,246,0.3);}
+.stat-grad-6{background:linear-gradient(135deg,#3B82F6,#60A5FA);border-color:rgba(96,165,250,0.3);}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;transition:all .2s;outline:none;text-decoration:none;justify-content:center;}
+.btn:active{transform:scale(0.96);}
+.btn-primary{background:var(--secondary);color:#fff;}
+.btn-primary:hover{background:var(--secondary-light);box-shadow:var(--shadow-orange);}
+.btn-success{background:var(--success);color:#fff;}
+.btn-success:hover{background:#00b894;box-shadow:0 4px 15px rgba(0,212,170,0.4);}
+.btn-danger{background:var(--danger);color:#fff;}
+.btn-danger:hover{background:#e03e4d;box-shadow:0 4px 15px rgba(255,71,87,0.4);}
+.btn-warning{background:var(--warning);color:#fff;}
+.btn-warning:hover{background:#e69500;}
+.btn-outline{background:rgba(30,58,138,0.3);border:1px solid var(--card-border);color:var(--text-primary);}
+.btn-outline:hover{background:rgba(59,130,246,0.2);border-color:var(--primary-sky);}
+.btn-royal{background:linear-gradient(135deg,var(--primary),var(--primary-medium));color:#fff;}
+.btn-royal:hover{background:linear-gradient(135deg,var(--primary-medium),var(--primary-light));box-shadow:0 4px 15px rgba(30,58,138,0.5);}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px;}
+.btn-lg{padding:14px 28px;font-size:16px;}
+.btn-block{width:100%;}
+
+/* Quick Actions */
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px;}
+.quick-action-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(30,58,138,0.25) 0%,rgba(37,99,235,0.2) 100%);backdrop-filter:blur(20px);border:1px solid var(--card-border);cursor:pointer;transition:all .2s;color:var(--text-primary);text-decoration:none;font-family:inherit;font-size:13px;}
+.quick-action-btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(249,115,22,0.3);border-color:var(--secondary);background:linear-gradient(135deg,rgba(249,115,22,0.15) 0%,rgba(251,146,60,0.1) 100%);}
+.quick-action-btn .qa-icon{font-size:28px;}
+
+/* Forms */
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;color:var(--primary-sky);margin-bottom:6px;font-weight:500;}
+.form-control{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--card-border);background:rgba(30,58,138,0.2);color:var(--text-primary);font-family:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s;outline:none;}
+.form-control:focus{border-color:var(--secondary);box-shadow:0 0 0 3px rgba(249,115,22,0.2);}
+.form-control::placeholder{color:rgba(255,255,255,0.35);}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2360A5FA' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+select.form-control option{background:#1a2744;color:#fff;}
+textarea.form-control{resize:vertical;min-height:80px;}
+
+/* Customer Cards */
+.customer-card{display:flex;align-items:center;gap:16px;padding:16px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(30,58,138,0.2) 0%,rgba(37,99,235,0.15) 100%);backdrop-filter:blur(20px);border:1px solid var(--card-border);margin-bottom:12px;cursor:pointer;transition:all .2s;border-left:4px solid var(--warning);}
+.customer-card:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(30,58,138,0.4);border-color:var(--primary-sky);}
+.customer-card.status-clear{border-left-color:var(--success);}
+.customer-card.status-active{border-left-color:var(--warning);}
+.customer-card.status-overdue{border-left-color:var(--danger);animation:pulseRed 2s infinite;}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 5px rgba(255,71,87,0.3);}50%{box-shadow:0 0 20px rgba(255,71,87,0.6),0 0 30px rgba(255,71,87,0.3);}}
+.customer-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;}
+.customer-info{flex:1;min-width:0;}
+.customer-info h3{font-size:15px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.customer-info p{font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.customer-balance{text-align:right;flex-shrink:0;}
+.customer-balance .amount{font-size:18px;font-weight:700;}
+.customer-balance .status-badge{font-size:10px;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:4px;}
+.badge-clear{background:rgba(0,212,170,0.2);color:var(--success);}
+.badge-active{background:rgba(255,165,0,0.2);color:var(--warning);}
+.badge-overdue{background:rgba(255,71,87,0.2);color:var(--danger);}
+.badge-blacklist{background:rgba(255,71,87,0.3);color:var(--danger);font-weight:700;font-size:9px;padding:2px 6px;border-radius:4px;}
+
+/* Transaction Cards */
+.txn-card{border-radius:var(--radius);background:linear-gradient(135deg,rgba(30,58,138,0.15) 0%,rgba(37,99,235,0.1) 100%);backdrop-filter:blur(20px);border:1px solid var(--card-border);margin-bottom:12px;overflow:hidden;transition:all .2s;}
+.txn-card:hover{box-shadow:0 8px 30px rgba(30,58,138,0.3);border-color:var(--primary-sky);}
+.txn-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;}
+.txn-header.udhaar{background:linear-gradient(90deg,rgba(255,71,87,0.2) 0%,rgba(255,71,87,0.1) 100%);color:var(--danger);}
+.txn-header.payment{background:linear-gradient(90deg,rgba(0,212,170,0.2) 0%,rgba(0,212,170,0.1) 100%);color:var(--success);}
+.txn-body{padding:16px;}
+.txn-body .item-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:var(--text-secondary);}
+.txn-body .total-row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:8px 0;border-top:1px solid var(--card-border);margin-top:8px;}
+.txn-footer{padding:8px 16px;border-top:1px solid var(--card-border);display:flex;gap:8px;flex-wrap:wrap;background:rgba(30,58,138,0.1);}
+
+/* Toast */
+.toast-container{position:fixed;top:70px;right:20px;z-index:500;display:flex;flex-direction:column;gap:8px;}
+.toast{padding:14px 20px;border-radius:12px;backdrop-filter:blur(20px);animation:slideIn .3s ease;display:flex;align-items:center;gap:10px;min-width:280px;max-width:400px;font-size:13px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.1);}
+.toast-success{background:linear-gradient(135deg,rgba(5,150,105,0.95) 0%,rgba(16,185,129,0.9) 100%);color:#fff;}
+.toast-error{background:linear-gradient(135deg,rgba(220,38,38,0.95) 0%,rgba(255,71,87,0.9) 100%);color:#fff;}
+.toast-info{background:linear-gradient(135deg,rgba(249,115,22,0.95) 0%,rgba(251,146,60,0.9) 100%);color:#fff;}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes slideOut{from{transform:translateX(0);opacity:1;}to{transform:translateX(100%);opacity:0;}}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,0.8);backdrop-filter:blur(8px);z-index:300;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:linear-gradient(135deg,#111d36 0%,#1a2744 50%,#1E3A8A 100%);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:24px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn .3s ease;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+@keyframes modalIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h2{font-size:20px;margin-bottom:16px;}
+.modal-actions{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap;}
+
+/* Charts */
+canvas{max-width:100%;border-radius:var(--radius);}
+
+/* Section headers */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.section-header h1{font-size:24px;font-weight:700;}
+.section-header h2{font-size:20px;font-weight:600;}
+
+/* Filter chips */
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.chip{padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--card-border);background:rgba(30,58,138,0.2);color:var(--text-secondary);transition:all .2s;font-family:inherit;}
+.chip:hover{background:rgba(249,115,22,0.15);border-color:var(--secondary-light);color:var(--text-primary);}
+.chip.active{background:var(--secondary);color:#fff;border-color:var(--secondary);box-shadow:var(--shadow-orange);}
+
+/* Search */
+.search-box{position:relative;margin-bottom:16px;}
+.search-box input{width:100%;padding:14px 20px 14px 48px;border-radius:16px;border:1px solid var(--card-border);background:linear-gradient(135deg,rgba(30,58,138,0.25) 0%,rgba(37,99,235,0.15) 100%);color:#fff;font-size:15px;outline:none;font-family:inherit;transition:all .2s;}
+.search-box input:focus{border-color:var(--secondary);box-shadow:0 0 0 3px rgba(249,115,22,0.2);background:rgba(30,58,138,0.3);}
+.search-box::before{content:'🔍';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;}
+
+/* Item rows in form */
+.item-entry{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--card-border);}
+@media(max-width:600px){.item-entry{grid-template-columns:1fr 1fr;}.item-entry>*:first-child{grid-column:1/-1;}}
+.item-entry .remove-item{width:36px;height:36px;border-radius:8px;border:none;background:rgba(255,71,87,0.2);color:var(--danger);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+/* Print */
+.print-area{display:none;}
+@media print{
+body *{visibility:hidden;}
+.print-area,.print-area *{visibility:visible!important;}
+.print-area{
+  position:fixed;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background:#fff!important;
+  color:#000!important;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+}
+/* Override for PDF invoice in print */
+.print-area .pdf-invoice{
+  visibility:visible!important;
+  display:block!important;
+  position:absolute;
+  left:0;top:0;right:0;
+  padding:8mm 10mm;
+  max-width:none;
+  background:#fff!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  color-adjust:exact!important;
+}
+.print-area .pdf-invoice *{visibility:visible!important;}
+/* Ensure colored backgrounds print */
+.print-area .ledger-table th,
+.print-area .ledger-table tfoot tr,
+.print-area .balance-banner{
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+}
+/* Legacy print styles for non-PDF reports */
+.print-area table:not(.ledger-table){width:100%;border-collapse:collapse;margin:10px 0;}
+.print-area th:not(.ledger-table th),.print-area td:not(.ledger-table td){border:1px solid #333;padding:6px 8px;text-align:left;font-size:11px;}
+.print-area .print-header{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:15px;}
+.print-area .balance-box{border:2px solid #000;padding:10px;text-align:center;font-size:16px;font-weight:bold;margin:10px 0;}
+/* Force page break prevention */
+@page{size:A4;margin:0;}
+}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeInUp .4s ease forwards;}
+.delay-1{animation-delay:.1s;opacity:0;}
+.delay-2{animation-delay:.2s;opacity:0;}
+.delay-3{animation-delay:.3s;opacity:0;}
+.delay-4{animation-delay:.4s;opacity:0;}
+
+/* Confetti */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:999;}
+.confetti{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiFall 3s ease-in forwards;}
+@keyframes confettiFall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* Live clock */
+.live-clock{font-size:12px;color:var(--text-secondary);margin-top:4px;}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;}
+.tab{padding:8px 16px;border-radius:10px;font-size:13px;cursor:pointer;background:rgba(30,58,138,0.2);border:1px solid var(--card-border);color:var(--text-secondary);white-space:nowrap;font-family:inherit;transition:all .2s;}
+.tab:hover{background:rgba(249,115,22,0.1);border-color:var(--secondary-light);}
+.tab.active{background:var(--secondary);color:#fff;border-color:var(--secondary);box-shadow:var(--shadow-orange);}
+
+/* Page */
+.page{display:none;}
+.page.active{display:block;}
+
+/* Toggle */
+.toggle-switch{position:relative;width:48px;height:26px;background:rgba(30,58,138,0.4);border-radius:13px;cursor:pointer;transition:background .3s;border:1px solid var(--card-border);}
+.toggle-switch.active{background:var(--secondary);border-color:var(--secondary);}
+.toggle-switch::after{content:'';position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:1px;left:2px;transition:transform .3s;box-shadow:0 2px 4px rgba(0,0,0,0.2);}
+.toggle-switch.active::after{transform:translateX(22px);}
+
+/* Suggestions */
+.suggestions{position:absolute;top:100%;left:0;right:0;background:linear-gradient(180deg,#1a2744 0%,#111d36 100%);border:1px solid var(--card-border);border-radius:0 0 12px 12px;max-height:150px;overflow-y:auto;z-index:50;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.suggestions.show{display:block;}
+.suggestion-item{padding:8px 12px;cursor:pointer;font-size:13px;color:var(--text-secondary);border-bottom:1px solid rgba(59,130,246,0.1);}
+.suggestion-item:hover{background:rgba(249,115,22,0.15);color:#fff;}
+.suggestion-item:last-child{border-bottom:none;}
+
+/* Color helpers */
+.text-success{color:var(--success)!important;}
+.text-danger{color:var(--danger)!important;}
+.text-warning{color:var(--warning)!important;}
+.text-primary-c{color:var(--primary-sky)!important;}
+.text-secondary-c{color:var(--text-secondary)!important;}
+.text-orange{color:var(--secondary)!important;}
+.text-royal{color:var(--primary-light)!important;}
+.mt-2{margin-top:8px;}.mt-4{margin-top:16px;}.mb-2{margin-bottom:8px;}.mb-4{margin-bottom:16px;}
+.flex{display:flex;}.flex-wrap{flex-wrap:wrap;}.gap-2{gap:8px;}.gap-3{gap:12px;}.items-center{align-items:center;}.justify-between{justify-content:space-between;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.grid-2{grid-template-columns:1fr;}}
+.text-center{text-align:center;}.text-right{text-align:right;}
+.font-bold{font-weight:700;}.text-sm{font-size:12px;}.text-lg{font-size:18px;}.text-xl{font-size:24px;}
+.w-full{width:100%;}
+.hidden{display:none!important;}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Lang toggle */
+.lang-toggle{cursor:pointer;padding:4px 10px;border-radius:8px;background:linear-gradient(135deg,rgba(249,115,22,0.2) 0%,rgba(251,146,60,0.15) 100%);font-size:12px;border:1px solid var(--secondary);color:var(--secondary-light);font-family:inherit;transition:all .2s;}
+.lang-toggle:hover{background:var(--secondary);color:#fff;}
+
+/* Warning overlay */
+.warning-overlay{display:none;position:fixed;inset:0;background:linear-gradient(135deg,rgba(220,38,38,0.95) 0%,rgba(185,28,28,0.95) 100%);z-index:400;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;}
+.warning-overlay.show{display:flex;}
+.warning-overlay h1{font-size:48px;margin-bottom:10px;text-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.warning-overlay h2{font-size:22px;margin-bottom:10px;}
+.warning-overlay p{font-size:14px;margin-bottom:20px;max-width:400px;}
+
+/* Audit */
+.audit-entry{padding:8px 12px;font-size:12px;border-bottom:1px solid var(--card-border);color:var(--text-secondary);background:rgba(30,58,138,0.1);margin-bottom:2px;border-radius:4px;}
+
+/* ============================================================
+   LOGIN SCREEN - Secure Authentication Gate
+   ============================================================ */
+.login-overlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:linear-gradient(135deg,#0B132B 0%,#1C2541 50%,#0B132B 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:1;
+  visibility:visible;
+  transition:opacity 0.4s ease,visibility 0.4s ease;
+}
+.login-overlay.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+/* Animated Background Pattern */
+.login-overlay::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 80%,rgba(249,115,22,0.08) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(59,130,246,0.08) 0%,transparent 50%),
+    radial-gradient(circle at 40% 40%,rgba(249,115,22,0.05) 0%,transparent 30%);
+  animation:loginBgPulse 8s ease-in-out infinite;
+}
+@keyframes loginBgPulse{
+  0%,100%{opacity:0.5;}
+  50%{opacity:1;}
+}
+
+/* Login Card */
+.login-card{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(145deg,rgba(28,37,65,0.95) 0%,rgba(11,19,43,0.98) 100%);
+  border:1px solid rgba(59,130,246,0.2);
+  border-radius:24px;
+  padding:40px 35px;
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 0 60px rgba(249,115,22,0.1);
+  animation:loginCardIn 0.6s ease-out;
+}
+@keyframes loginCardIn{
+  from{opacity:0;transform:translateY(30px) scale(0.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* Login Header */
+.login-header{
+  text-align:center;
+  margin-bottom:32px;
+}
+.login-header .login-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 16px;
+  background:linear-gradient(135deg,#FF7A00 0%,#F97316 100%);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  box-shadow:0 10px 30px rgba(249,115,22,0.3);
+  animation:iconFloat 3s ease-in-out infinite;
+}
+@keyframes iconFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-5px);}
+}
+.login-header h1{
+  font-size:20px;
+  font-weight:700;
+  color:#E2E8F0;
+  margin-bottom:4px;
+  letter-spacing:-0.5px;
+}
+.login-header .urdu-title{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:18px;
+  color:#FF7A00;
+  margin-bottom:12px;
+}
+.login-header .login-subtitle{
+  font-size:12px;
+  color:rgba(226,232,240,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.login-header .login-subtitle .lock-icon{
+  font-size:14px;
+}
+
+/* Login Form */
+.login-form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.login-input-group{
+  position:relative;
+}
+.login-input-group label{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:rgba(226,232,240,0.7);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.login-input-group input{
+  width:100%;
+  padding:14px 16px 14px 46px;
+  background:rgba(11,19,43,0.6);
+  border:1.5px solid rgba(59,130,246,0.2);
+  border-radius:12px;
+  color:#E2E8F0;
+  font-size:15px;
+  font-family:inherit;
+  transition:all 0.3s ease;
+  outline:none;
+}
+.login-input-group input::placeholder{
+  color:rgba(226,232,240,0.35);
+}
+.login-input-group input:focus{
+  border-color:#FF7A00;
+  background:rgba(11,19,43,0.8);
+  box-shadow:0 0 0 4px rgba(255,122,0,0.15);
+}
+.login-input-group .input-icon{
+  position:absolute;
+  left:16px;
+  top:38px;
+  font-size:18px;
+  color:rgba(226,232,240,0.4);
+  pointer-events:none;
+  transition:color 0.3s ease;
+}
+.login-input-group input:focus + .input-icon,
+.login-input-group input:not(:placeholder-shown) + .input-icon{
+  color:#FF7A00;
+}
+
+/* Password Toggle */
+.password-toggle{
+  position:absolute;
+  right:14px;
+  top:38px;
+  background:none;
+  border:none;
+  color:rgba(226,232,240,0.4);
+  cursor:pointer;
+  font-size:18px;
+  padding:4px;
+  transition:color 0.2s;
+}
+.password-toggle:hover{
+  color:#FF7A00;
+}
+
+/* Login Button */
+.login-btn{
+  width:100%;
+  padding:16px 24px;
+  background:linear-gradient(135deg,#FF7A00 0%,#F97316 100%);
+  border:none;
+  border-radius:12px;
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+  font-family:inherit;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:all 0.3s ease;
+  box-shadow:0 4px 20px rgba(249,115,22,0.3);
+  margin-top:8px;
+}
+.login-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(249,115,22,0.4);
+  background:linear-gradient(135deg,#FF8C1A 0%,#FB923C 100%);
+}
+.login-btn:active{
+  transform:translateY(0);
+}
+.login-btn:disabled{
+  opacity:0.6;
+  cursor:not-allowed;
+  transform:none;
+}
+.login-btn .btn-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:13px;
+  opacity:0.9;
+}
+
+/* Error Message */
+.login-error{
+  display:none;
+  padding:12px 16px;
+  background:rgba(239,68,68,0.15);
+  border:1px solid rgba(239,68,68,0.3);
+  border-radius:10px;
+  color:#FCA5A5;
+  font-size:12px;
+  text-align:center;
+  animation:errorShake 0.5s ease;
+}
+.login-error.show{
+  display:block;
+}
+.login-error .error-urdu{
+  font-family:'Noto Nastaliq Urdu',serif;
+  display:block;
+  margin-top:4px;
+  font-size:13px;
+}
+@keyframes errorShake{
+  0%,100%{transform:translateX(0);}
+  20%,60%{transform:translateX(-8px);}
+  40%,80%{transform:translateX(8px);}
+}
+
+/* Login Footer */
+.login-footer{
+  margin-top:28px;
+  padding-top:20px;
+  border-top:1px solid rgba(59,130,246,0.15);
+  text-align:center;
+}
+.login-footer p{
+  font-size:10px;
+  color:rgba(226,232,240,0.4);
+  line-height:1.6;
+}
+.login-footer .shop-contact{
+  margin-top:8px;
+  color:rgba(226,232,240,0.5);
+}
+
+/* ============================================================
+   SIGNUP SCREEN - First-Time Setup
+   ============================================================ */
+.auth-view{
+  display:none;
+}
+.auth-view.active{
+  display:block;
+}
+
+/* Signup Header */
+.signup-header .login-icon{
+  background:linear-gradient(135deg,#1E3A8A 0%,#3B82F6 100%);
+}
+
+/* Signup specific styles */
+.signup-note{
+  background:rgba(30,58,138,0.3);
+  border:1px solid rgba(59,130,246,0.3);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:20px;
+  font-size:11px;
+  color:rgba(226,232,240,0.7);
+  text-align:center;
+  line-height:1.5;
+}
+.signup-note .note-icon{
+  font-size:16px;
+  display:block;
+  margin-bottom:6px;
+}
+
+/* Password Match Indicator */
+.password-match{
+  display:none;
+  font-size:11px;
+  margin-top:6px;
+  padding:6px 10px;
+  border-radius:6px;
+}
+.password-match.show{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.password-match.match{
+  background:rgba(0,212,170,0.15);
+  color:#00d4aa;
+  border:1px solid rgba(0,212,170,0.3);
+}
+.password-match.no-match{
+  background:rgba(239,68,68,0.15);
+  color:#FCA5A5;
+  border:1px solid rgba(239,68,68,0.3);
+}
+
+/* Success Animation */
+.signup-success{
+  display:none;
+  text-align:center;
+  padding:30px 20px;
+}
+.signup-success.show{
+  display:block;
+  animation:fadeInUp 0.5s ease;
+}
+.signup-success .success-icon{
+  font-size:64px;
+  margin-bottom:16px;
+  animation:successBounce 0.6s ease;
+}
+@keyframes successBounce{
+  0%{transform:scale(0);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+.signup-success h2{
+  color:#00d4aa;
+  font-size:20px;
+  margin-bottom:8px;
+}
+.signup-success p{
+  color:rgba(226,232,240,0.7);
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+/* View Toggle Link */
+.auth-toggle{
+  text-align:center;
+  margin-top:16px;
+  font-size:12px;
+  color:rgba(226,232,240,0.5);
+}
+.auth-toggle a{
+  color:#F97316;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+  transition:color 0.2s;
+}
+.auth-toggle a:hover{
+  color:#FB923C;
+  text-decoration:underline;
+}
+
+/* Auth Language Toggle (top-right of card) */
+.auth-lang-toggle{
+  position:absolute;
+  top:16px;
+  right:16px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  padding:6px 14px;
+  border-radius:20px;
+  border:1px solid rgba(249,115,22,0.4);
+  background:rgba(249,115,22,0.1);
+  color:#FB923C;
+  font-size:12px;
+  font-weight:600;
+  font-family:inherit;
+  transition:all 0.25s ease;
+  backdrop-filter:blur(8px);
+}
+.auth-lang-toggle:hover{
+  background:rgba(249,115,22,0.25);
+  border-color:#F97316;
+  color:#fff;
+  transform:scale(1.05);
+}
+.auth-lang-toggle .globe{font-size:14px;}
+
+/* Logout Button in Sidebar */
+.logout-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:calc(100% - 20px);
+  margin:10px;
+  padding:12px 16px;
+  background:linear-gradient(135deg,rgba(239,68,68,0.15) 0%,rgba(220,38,38,0.1) 100%);
+  border:1px solid rgba(239,68,68,0.3);
+  border-radius:12px;
+  color:#FCA5A5;
+  font-size:13px;
+  font-weight:500;
+  font-family:inherit;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.logout-btn:hover{
+  background:linear-gradient(135deg,rgba(239,68,68,0.25) 0%,rgba(220,38,38,0.2) 100%);
+  border-color:rgba(239,68,68,0.5);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.logout-btn .logout-icon{
+  font-size:16px;
+}
+
+/* Mobile Login Responsive */
+@media(max-width:480px){
+  .login-card{
+    padding:30px 24px;
+    border-radius:20px;
+  }
+  .login-header .login-icon{
+    width:60px;
+    height:60px;
+    font-size:28px;
+  }
+  .login-header h1{
+    font-size:18px;
+  }
+  .login-header .urdu-title{
+    font-size:16px;
+  }
+  .login-input-group input{
+    padding:12px 14px 12px 42px;
+    font-size:14px;
+  }
+  .login-btn{
+    padding:14px 20px;
+    font-size:14px;
+  }
+}
+
+/* PDF Invoice Styles - Minimal Single Page Design */
+.pdf-invoice{
+  font-family:'Segoe UI','Roboto','Helvetica Neue',Arial,sans-serif;
+  background:#fff;
+  color:#1a1a2e;
+  padding:15px 20px;
+  max-width:210mm;
+  margin:0 auto;
+  font-size:10px;
+  line-height:1.3;
+}
+.pdf-invoice *{margin:0;padding:0;box-sizing:border-box;}
+
+/* Compact Header */
+.pdf-invoice .invoice-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid #1E3A8A;
+  padding-bottom:8px;
+  margin-bottom:10px;
+}
+.pdf-invoice .invoice-header .brand{text-align:left;}
+.pdf-invoice .invoice-header .brand h1{
+  font-size:16px;
+  font-weight:700;
+  color:#1E3A8A;
+  margin:0;
+  letter-spacing:-0.5px;
+}
+.pdf-invoice .invoice-header .brand .urdu-title{
+  font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;
+  font-size:14px;
+  color:#F97316;
+  margin-top:2px;
+}
+.pdf-invoice .invoice-header .meta{
+  text-align:right;
+  font-size:9px;
+  color:#666;
+}
+.pdf-invoice .invoice-header .meta strong{color:#1E3A8A;}
+
+/* Customer Info - Inline Compact */
+.pdf-invoice .customer-info{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  padding:8px 10px;
+  background:#f8fafc;
+  border-radius:4px;
+  margin-bottom:10px;
+  font-size:9px;
+  border-left:3px solid #F97316;
+}
+.pdf-invoice .customer-info .info-item label{
+  font-size:8px;
+  color:#666;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.pdf-invoice .customer-info .info-item span{
+  display:block;
+  font-weight:600;
+  color:#1a1a2e;
+  font-size:10px;
+}
+
+/* Compact Ledger Table */
+.pdf-invoice .ledger-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-bottom:8px;
+  font-size:9px;
+}
+.pdf-invoice .ledger-table th{
+  background:#1E3A8A;
+  color:#fff;
+  padding:6px 5px;
+  text-align:left;
+  font-weight:600;
+  font-size:8px;
+  text-transform:uppercase;
+  letter-spacing:0.3px;
+  border:none;
+}
+.pdf-invoice .ledger-table th:last-child,
+.pdf-invoice .ledger-table th:nth-child(3),
+.pdf-invoice .ledger-table th:nth-child(4){text-align:right;}
+.pdf-invoice .ledger-table td{
+  padding:5px;
+  border-bottom:1px solid #e5e7eb;
+  vertical-align:middle;
+}
+.pdf-invoice .ledger-table td:last-child,
+.pdf-invoice .ledger-table td:nth-child(3),
+.pdf-invoice .ledger-table td:nth-child(4){text-align:right;font-family:'Consolas','Monaco',monospace;}
+.pdf-invoice .ledger-table tr:nth-child(even){background:#fafafa;}
+.pdf-invoice .ledger-table tr:hover{background:#f0f9ff;}
+.pdf-invoice .ledger-table .credit{color:#dc2626;font-weight:600;}
+.pdf-invoice .ledger-table .payment{color:#059669;font-weight:600;}
+.pdf-invoice .ledger-table .desc{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* Totals Row */
+.pdf-invoice .ledger-table tfoot tr{
+  background:#1E3A8A !important;
+  color:#fff;
+  font-weight:700;
+}
+.pdf-invoice .ledger-table tfoot td{
+  padding:8px 5px;
+  border:none;
+  font-size:10px;
+}
+
+/* Outstanding Balance Banner */
+.pdf-invoice .balance-banner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);
+  color:#fff;
+  padding:10px 15px;
+  border-radius:4px;
+  margin-bottom:8px;
+}
+.pdf-invoice .balance-banner .label{font-size:10px;font-weight:500;}
+.pdf-invoice .balance-banner .amount{font-size:18px;font-weight:800;letter-spacing:-0.5px;}
+.pdf-invoice .balance-banner.overdue{background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);}
+.pdf-invoice .balance-banner.cleared{background:linear-gradient(135deg,#059669 0%,#10b981 100%);}
+
+/* Compact Footer */
+.pdf-invoice .invoice-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:8px;
+  border-top:1px dashed #d1d5db;
+  font-size:8px;
+  color:#666;
+}
+.pdf-invoice .invoice-footer .payment-info{
+  display:flex;
+  gap:12px;
+}
+.pdf-invoice .invoice-footer .payment-info span{
+  background:#fef3c7;
+  padding:2px 6px;
+  border-radius:2px;
+  font-weight:500;
+  color:#92400e;
+}
+
+/* Print Optimization */
+@media print{
+  .pdf-invoice{
+    padding:10mm;
+    max-width:none;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+  .pdf-invoice .ledger-table{page-break-inside:avoid;}
+  .pdf-invoice .balance-banner{page-break-inside:avoid;}
+}
+
+/* Reminder Button Styles */
+.btn-reminder{background:linear-gradient(135deg,#059669,#10B981);color:#fff;position:relative;overflow:hidden;}
+.btn-reminder:hover{background:linear-gradient(135deg,#047857,#059669);box-shadow:0 4px 15px rgba(16,185,129,0.4);}
+.btn-reminder::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s;}
+.btn-reminder:hover::before{left:100%;}
+
+/* Reminder Modal Styles */
+.reminder-lang-toggle{display:flex;gap:8px;margin-bottom:16px;}
+.reminder-lang-btn{flex:1;padding:10px;border-radius:10px;border:2px solid var(--card-border);background:rgba(30,58,138,0.2);color:var(--text-secondary);cursor:pointer;font-family:inherit;font-size:13px;transition:all .2s;}
+.reminder-lang-btn.active{background:var(--secondary);color:#fff;border-color:var(--secondary);}
+.reminder-preview{padding:16px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid var(--card-border);font-size:13px;line-height:1.8;white-space:pre-wrap;max-height:200px;overflow-y:auto;}
+.reminder-preview.urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:14px;line-height:2.2;}
+
+@media(max-width:480px){
+.stats-grid{grid-template-columns:1fr 1fr;}
+.stat-card{padding:14px;}
+.stat-card .stat-value{font-size:20px;}
+.quick-actions{grid-template-columns:1fr 1fr;}
+.section-header h1{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     AUTH OVERLAY - Signup & Login Gateway
+     Every translatable element uses data-auth-en / data-auth-ur
+     for instant bilingual switching without page reload.
+     ============================================================ -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="login-card" style="position:relative;">
+
+        <!-- Language Toggle (shared across all auth views) -->
+        <button type="button" class="auth-lang-toggle" id="authLangToggle" onclick="toggleAuthLang()">
+            <span class="globe">🌐</span>
+            <span id="authLangLabel">اردو</span>
+        </button>
+        
+        <!-- ==================== SIGNUP VIEW ==================== -->
+        <div class="auth-view" id="signupView">
+            <div class="login-header signup-header">
+                <div class="login-icon">🔐</div>
+                <h1>HASSAAN VARIETY STORE</h1>
+                <div class="urdu-title">حسان ورائٹی اسٹور</div>
+                <div class="login-subtitle">
+                    <span class="lock-icon">⚙️</span>
+                    <span data-auth-en="Create Admin Account" data-auth-ur="ایڈمن اکاؤنٹ بنائیں">Create Admin Account</span>
+                </div>
+            </div>
+
+            <div class="signup-note" id="signupNote">
+                <span class="note-icon">👋</span>
+                <span data-auth-en="Welcome! This is your first time. Please create your admin credentials to secure your Digital Khata." data-auth-ur="خوش آمدید! یہ آپ کی پہلی بار ہے۔ براہ کرم اپنا ایڈمن اکاؤنٹ بنائیں تاکہ آپ کا ڈیجیٹل کھاتہ محفوظ رہے۔">Welcome! This is your first time. Please create your admin credentials to secure your Digital Khata.</span>
+            </div>
+
+            <form class="login-form" id="signupForm" onsubmit="handleSignup(event)" autocomplete="off">
+                <div class="login-input-group">
+                    <label for="signupUsername" data-auth-en="Choose Username" data-auth-ur="صارف نام منتخب کریں">Choose Username</label>
+                    <input type="text" id="signupUsername" name="signup_user" data-ph-en="e.g., admin, owner, sajjad" data-ph-ur="مثلاً admin, owner, sajjad" placeholder="e.g., admin, owner, sajjad" autocomplete="off" minlength="3" required>
+                    <span class="input-icon">👤</span>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="signupEmail" data-auth-en="Email Address (for password recovery)" data-auth-ur="ای میل ایڈریس (پاس ورڈ کی بازیابی کے لیے)">Email Address (for password recovery)</label>
+                    <input type="email" id="signupEmail" name="signup_email" data-ph-en="yourname@gmail.com" data-ph-ur="yourname@gmail.com" placeholder="yourname@gmail.com" autocomplete="off" required>
+                    <span class="input-icon">✉️</span>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="signupPassword" data-auth-en="Create Password" data-auth-ur="پاس ورڈ بنائیں">Create Password</label>
+                    <input type="password" id="signupPassword" name="signup_pass" data-ph-en="Minimum 4 characters" data-ph-ur="کم از کم 4 حروف" placeholder="Minimum 4 characters" autocomplete="off" minlength="4" required oninput="checkPasswordMatch()">
+                    <span class="input-icon">🔑</span>
+                    <button type="button" class="password-toggle" onclick="toggleSignupPasswordVisibility('signupPassword')" title="Show/Hide">👁️</button>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="signupConfirmPassword" data-auth-en="Confirm Password" data-auth-ur="پاس ورڈ دوبارہ لکھیں">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" name="signup_pass_confirm" data-ph-en="Re-enter your password" data-ph-ur="پاس ورڈ دوبارہ درج کریں" placeholder="Re-enter your password" autocomplete="off" minlength="4" required oninput="checkPasswordMatch()">
+                    <span class="input-icon">🔐</span>
+                    <button type="button" class="password-toggle" onclick="toggleSignupPasswordVisibility('signupConfirmPassword')" title="Show/Hide">👁️</button>
+                    <div class="password-match" id="passwordMatchIndicator">
+                        <span class="match-icon"></span>
+                        <span class="match-text"></span>
+                    </div>
+                </div>
+
+                <div class="login-error" id="signupError">
+                    <span id="signupErrorText"></span>
+                </div>
+
+                <button type="submit" class="login-btn" id="signupBtn" style="background:linear-gradient(135deg,#1E3A8A 0%,#3B82F6 100%);">
+                    <span>✨</span>
+                    <span data-auth-en="Create Account" data-auth-ur="اکاؤنٹ بنائیں">Create Account</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p data-auth-en="🔒 Your credentials are stored securely on this device. If you forget your password, you can reset it using your email address." data-auth-ur="🔒 آپ کی معلومات اس ڈیوائس پر محفوظ ہیں۔ اگر آپ پاس ورڈ بھول جائیں تو ای میل سے دوبارہ بنا سکتے ہیں۔">🔒 Your credentials are stored securely on this device. If you forget your password, you can reset it using your email address.</p>
+                <p class="shop-contact">📞 0320-7789641 | Chattal, Chakwal</p>
+            </div>
+        </div>
+
+        <!-- ==================== LOGIN VIEW ==================== -->
+        <div class="auth-view" id="loginView">
+            <div class="login-header">
+                <div class="login-icon">🏪</div>
+                <h1>HASSAAN VARIETY STORE</h1>
+                <div class="urdu-title">حسان ورائٹی اسٹور</div>
+                <div class="login-subtitle">
+                    <span class="lock-icon">🔒</span>
+                    <span data-auth-en="Secure Admin Login" data-auth-ur="ڈیجیٹل کھاتہ لاک">Secure Admin Login</span>
+                </div>
+            </div>
+
+            <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+                <div class="login-input-group">
+                    <label for="loginUsername" data-auth-en="Username" data-auth-ur="صارف نام">Username</label>
+                    <input type="text" id="loginUsername" name="username" data-ph-en="Enter your username" data-ph-ur="اپنا صارف نام درج کریں" placeholder="Enter your username" autocomplete="username" required>
+                    <span class="input-icon">👤</span>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="loginPassword" data-auth-en="Password" data-auth-ur="پاس ورڈ">Password</label>
+                    <input type="password" id="loginPassword" name="password" data-ph-en="Enter your password" data-ph-ur="اپنا پاس ورڈ درج کریں" placeholder="Enter your password" autocomplete="current-password" required>
+                    <span class="input-icon">🔑</span>
+                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility()" title="Show/Hide Password">👁️</button>
+                </div>
+
+                <div class="login-error" id="loginError">
+                    <span id="loginErrorText"></span>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span>🔓</span>
+                    <span data-auth-en="Access Khata" data-auth-ur="لاگ ان کریں">Access Khata</span>
+                </button>
+            </form>
+
+            <!-- Forgot Password Link -->
+            <div class="auth-toggle" style="margin-top:20px;">
+                <a onclick="showAuthView('recovery')" data-auth-en="Forgot Username or Password?" data-auth-ur="صارف نام یا پاس ورڈ بھول گئے؟">Forgot Username or Password?</a>
+            </div>
+
+            <div class="login-footer">
+                <p data-auth-en="🔐 Your data is stored locally on this device. No internet connection required after login." data-auth-ur="🔐 آپ کا ڈیٹا اس ڈیوائس پر مقامی طور پر محفوظ ہے۔ لاگ ان کے بعد انٹرنیٹ کی ضرورت نہیں۔">🔐 Your data is stored locally on this device. No internet connection required after login.</p>
+                <p class="shop-contact">📞 0320-7789641 | Chattal, Chakwal</p>
+            </div>
+        </div>
+
+        <!-- ==================== RECOVERY VIEW ==================== -->
+        <div class="auth-view" id="recoveryView">
+            <div class="login-header signup-header">
+                <div class="login-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444);">🔑</div>
+                <h1>HASSAAN VARIETY STORE</h1>
+                <div class="urdu-title">حسان ورائٹی اسٹور</div>
+                <div class="login-subtitle">
+                    <span class="lock-icon">🔓</span>
+                    <span data-auth-en="Reset Password" data-auth-ur="پاس ورڈ دوبارہ بنائیں">Reset Password</span>
+                </div>
+            </div>
+
+            <div class="signup-note" id="recoveryNote" style="border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);">
+                <span class="note-icon">📧</span>
+                <span data-auth-en="Enter the email address you used during signup. If it matches, you can set a new username and password." data-auth-ur="وہ ای میل ایڈریس درج کریں جو آپ نے سائن اپ کے وقت استعمال کیا تھا۔ اگر یہ درست ہے تو آپ نیا صارف نام اور پاس ورڈ بنا سکتے ہیں۔">Enter the email address you used during signup. If it matches, you can set a new username and password.</span>
+            </div>
+
+            <!-- Step 1: Verify Email -->
+            <form class="login-form" id="recoveryFormStep1" onsubmit="handleRecoveryStep1(event)">
+                <div class="login-input-group">
+                    <label for="recoveryEmail" data-auth-en="Your Registered Email" data-auth-ur="آپ کا رجسٹرڈ ای میل">Your Registered Email</label>
+                    <input type="email" id="recoveryEmail" name="recovery_email" data-ph-en="Enter your email address" data-ph-ur="اپنا ای میل ایڈریس درج کریں" placeholder="Enter your email address" autocomplete="off" required>
+                    <span class="input-icon">✉️</span>
+                </div>
+
+                <div class="login-error" id="recoveryError">
+                    <span id="recoveryErrorText"></span>
+                </div>
+
+                <button type="submit" class="login-btn" id="recoveryBtn1" style="background:linear-gradient(135deg,#dc2626,#ef4444);">
+                    <span>📧</span>
+                    <span data-auth-en="Verify Email" data-auth-ur="ای میل کی تصدیق کریں">Verify Email</span>
+                </button>
+            </form>
+
+            <!-- Step 2: Set New Credentials (hidden until email is verified) -->
+            <form class="login-form" id="recoveryFormStep2" onsubmit="handleRecoveryStep2(event)" style="display:none;">
+                <div style="padding:10px 14px;border-radius:10px;background:rgba(0,212,170,0.15);border:1px solid rgba(0,212,170,0.3);margin-bottom:16px;text-align:center;font-size:12px;color:#00d4aa;">
+                    <span>✅</span>
+                    <span data-auth-en="Email verified! Set your new credentials below." data-auth-ur="ای میل کی تصدیق ہو گئی! نیچے نئی معلومات درج کریں۔">Email verified! Set your new credentials below.</span>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="recoveryNewUsername" data-auth-en="New Username" data-auth-ur="نیا صارف نام">New Username</label>
+                    <input type="text" id="recoveryNewUsername" name="rec_user" data-ph-en="Enter new username" data-ph-ur="نیا صارف نام درج کریں" placeholder="Enter new username" autocomplete="off" minlength="3" required>
+                    <span class="input-icon">👤</span>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="recoveryNewPassword" data-auth-en="New Password" data-auth-ur="نیا پاس ورڈ">New Password</label>
+                    <input type="password" id="recoveryNewPassword" name="rec_pass" data-ph-en="Minimum 4 characters" data-ph-ur="کم از کم 4 حروف" placeholder="Minimum 4 characters" autocomplete="off" minlength="4" required>
+                    <span class="input-icon">🔑</span>
+                    <button type="button" class="password-toggle" onclick="toggleSignupPasswordVisibility('recoveryNewPassword')" title="Show/Hide">👁️</button>
+                </div>
+
+                <div class="login-input-group">
+                    <label for="recoveryConfirmPassword" data-auth-en="Confirm New Password" data-auth-ur="نیا پاس ورڈ دوبارہ لکھیں">Confirm New Password</label>
+                    <input type="password" id="recoveryConfirmPassword" name="rec_pass_confirm" data-ph-en="Re-enter new password" data-ph-ur="نیا پاس ورڈ دوبارہ درج کریں" placeholder="Re-enter new password" autocomplete="off" minlength="4" required>
+                    <span class="input-icon">🔐</span>
+                    <button type="button" class="password-toggle" onclick="toggleSignupPasswordVisibility('recoveryConfirmPassword')" title="Show/Hide">👁️</button>
+                </div>
+
+                <div class="login-error" id="recoveryError2">
+                    <span id="recoveryError2Text"></span>
+                </div>
+
+                <button type="submit" class="login-btn" style="background:linear-gradient(135deg,#059669,#10B981);">
+                    <span>✅</span>
+                    <span data-auth-en="Save & Login" data-auth-ur="محفوظ کریں اور لاگ ان ہوں">Save & Login</span>
+                </button>
+            </form>
+
+            <!-- Back to Login -->
+            <div class="auth-toggle" style="margin-top:20px;">
+                <a onclick="showAuthView('login')" data-auth-en="← Back to Login" data-auth-ur="← لاگ ان پر واپس جائیں">← Back to Login</a>
+            </div>
+        </div>
+
+        <!-- ==================== SUCCESS VIEW ==================== -->
+        <div class="auth-view" id="successView">
+            <div class="signup-success show">
+                <div class="success-icon">✅</div>
+                <h2 data-auth-en="Account Created Successfully!" data-auth-ur="اکاؤنٹ کامیابی سے بن گیا!">Account Created Successfully!</h2>
+                <p data-auth-en="Logging you in automatically..." data-auth-ur="خودکار طور پر لاگ ان ہو رہا ہے...">Logging you in automatically...</p>
+                <div style="margin-top:20px;">
+                    <div class="login-icon" style="width:40px;height:40px;font-size:20px;margin:0 auto;animation:iconFloat 1s ease-in-out infinite;">🏪</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Overlay for mobile sidebar -->
+<div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<div class="sidebar-title">📒 Digital Khata Book</div>
+<h2>HASSAAN VARIETY STORE</h2>
+<div class="urdu-name">حسان ورائٹی اسٹور</div>
+<div class="live-clock" id="sidebarClock"></div>
+</div>
+<nav class="sidebar-nav">
+<div class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="nav-icon">🏠</span><span data-i18n="dashboard">Dashboard</span></div>
+<div class="nav-item" data-page="customers" onclick="navigateTo('customers')"><span class="nav-icon">👥</span><span data-i18n="customers">Customers</span></div>
+<div class="nav-item" data-page="newentry" onclick="navigateTo('newentry')"><span class="nav-icon">➕</span><span data-i18n="new_entry">New Entry</span></div>
+<div class="nav-item" data-page="payment" onclick="navigateTo('payment')"><span class="nav-icon">💰</span><span data-i18n="payments">Payments</span></div>
+<div class="nav-item" data-page="search" onclick="navigateTo('search')"><span class="nav-icon">🔍</span><span data-i18n="search">Search</span></div>
+<div class="nav-item" data-page="reports" onclick="navigateTo('reports')"><span class="nav-icon">📊</span><span data-i18n="reports">Reports</span></div>
+<div class="nav-item" data-page="settings" onclick="navigateTo('settings')"><span class="nav-icon">⚙️</span><span data-i18n="settings">Settings</span></div>
+<div class="nav-item" data-page="backup" onclick="navigateTo('backup')"><span class="nav-icon">💾</span><span data-i18n="backup">Backup & Restore</span></div>
+</nav>
+<!-- Logout Button -->
+<button class="logout-btn" onclick="handleLogout()" title="Lock Khata and Logout">
+    <span class="logout-icon">🔒</span>
+    <span>Lock Khata (Logout)</span>
+</button>
+<div class="sidebar-footer">Est. 2020 • v1.0<br>© HASSAAN VARIETY STORE</div>
+</aside>
+
+<!-- Mobile Header -->
+<header class="mobile-header" id="mobileHeader">
+<div style="display:flex;align-items:center;gap:10px;">
+<button onclick="toggleSidebar()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">☰</button>
+<h1>HASSAAN VARIETY STORE</h1>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<button class="lang-toggle" onclick="toggleLanguage()" id="langBtnMobile">اردو</button>
+<button onclick="handleLogout()" style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#FCA5A5;padding:4px 8px;border-radius:6px;font-size:14px;cursor:pointer;" title="Lock Khata">🔒</button>
+</div>
+</header>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav">
+<div class="bottom-nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')"><span class="bnav-icon">🏠</span><span data-i18n="home">Home</span></div>
+<div class="bottom-nav-item" data-page="customers" onclick="navigateTo('customers')"><span class="bnav-icon">👥</span><span data-i18n="customers">Customers</span></div>
+<div class="bottom-nav-item" data-page="newentry" onclick="navigateTo('newentry')"><span class="bnav-icon">➕</span><span data-i18n="add">Add</span></div>
+<div class="bottom-nav-item" data-page="payment" onclick="navigateTo('payment')"><span class="bnav-icon">💰</span><span data-i18n="pay">Pay</span></div>
+<div class="bottom-nav-item" data-page="search" onclick="navigateTo('search')"><span class="bnav-icon">🔍</span><span data-i18n="search">Search</span></div>
+<div class="bottom-nav-item" data-page="more" onclick="toggleSidebar()"><span class="bnav-icon">☰</span><span>More</span></div>
+</nav>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent">
+
+<!-- ========== DASHBOARD PAGE ========== -->
+<div class="page active" id="page-dashboard">
+<div class="section-header">
+<div>
+<h1 style="background:linear-gradient(135deg,var(--secondary),var(--secondary-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:0 2px 10px rgba(249,115,22,0.2);" data-i18n="shop_name_display">HASSAAN VARIETY STORE</h1>
+<div style="font-family:var(--font-ur);color:var(--text-secondary);font-size:14px;">حسان ورائٹی اسٹور</div>
+<div class="live-clock" id="mainClock"></div>
+</div>
+<button class="lang-toggle" onclick="toggleLanguage()" id="langBtnDesktop">اردو</button>
+</div>
+
+<!-- Today Stats -->
+<h2 class="mb-2 text-sm text-secondary-c" data-i18n="today_summary">📅 Today's Summary</h2>
+<div class="stats-grid">
+<div class="stat-card stat-grad-2 fade-in delay-1"><div class="stat-icon">📝</div><div class="stat-value" id="todayUdhaar">Rs. 0</div><div class="stat-label" data-i18n="today_udhaar">Today's Udhaar</div></div>
+<div class="stat-card stat-grad-3 fade-in delay-2"><div class="stat-icon">💰</div><div class="stat-value" id="todayPayments">Rs. 0</div><div class="stat-label" data-i18n="today_payments">Today's Payments</div></div>
+<div class="stat-card stat-grad-6 fade-in delay-3"><div class="stat-icon">👤</div><div class="stat-value" id="todayNewCust">0</div><div class="stat-label" data-i18n="new_customers_today">New Customers Today</div></div>
+<div class="stat-card stat-grad-4 fade-in delay-4"><div class="stat-icon">📋</div><div class="stat-value" id="todayTxns">0</div><div class="stat-label" data-i18n="transactions_today">Transactions Today</div></div>
+</div>
+
+<!-- Overall Stats -->
+<h2 class="mb-2 text-sm text-secondary-c" data-i18n="overall_summary">📊 Overall Summary</h2>
+<div class="stats-grid">
+<div class="stat-card stat-grad-1 fade-in delay-1" onclick="navigateTo('customers')" style="cursor:pointer"><div class="stat-icon">👥</div><div class="stat-value" id="totalCustomers">0</div><div class="stat-label" data-i18n="total_customers">Total Customers</div></div>
+<div class="stat-card stat-grad-2 fade-in delay-2"><div class="stat-icon">💳</div><div class="stat-value" id="totalOutstanding">Rs. 0</div><div class="stat-label" data-i18n="total_outstanding">Total Outstanding</div></div>
+<div class="stat-card stat-grad-3 fade-in delay-3"><div class="stat-icon">✅</div><div class="stat-value" id="paidThisMonth">Rs. 0</div><div class="stat-label" data-i18n="paid_this_month">Paid This Month</div></div>
+<div class="stat-card stat-grad-4 fade-in delay-1"><div class="stat-icon">🟢</div><div class="stat-value" id="zeroBalCust">0</div><div class="stat-label" data-i18n="zero_balance">Zero Balance</div></div>
+<div class="stat-card stat-grad-5 fade-in delay-2"><div class="stat-icon">🚫</div><div class="stat-value" id="blacklistedCust">0</div><div class="stat-label" data-i18n="blacklisted">Blacklisted</div></div>
+<div class="stat-card stat-grad-2 fade-in delay-3"><div class="stat-icon">⚠️</div><div class="stat-value" id="overdueCust">0</div><div class="stat-label" data-i18n="overdue">Overdue</div></div>
+</div>
+
+<!-- Quick Actions -->
+<h2 class="mb-2 text-sm text-secondary-c" data-i18n="quick_actions">⚡ Quick Actions</h2>
+<div class="quick-actions">
+<div class="quick-action-btn" onclick="openAddCustomer()"><span class="qa-icon">➕</span><span data-i18n="add_customer">Add Customer</span></div>
+<div class="quick-action-btn" onclick="navigateTo('newentry')"><span class="qa-icon">📝</span><span data-i18n="new_udhaar">New Udhaar</span></div>
+<div class="quick-action-btn" onclick="navigateTo('payment')"><span class="qa-icon">💰</span><span data-i18n="receive_payment">Receive Payment</span></div>
+<div class="quick-action-btn" onclick="navigateTo('search')"><span class="qa-icon">🔍</span><span data-i18n="search_customer">Search Customer</span></div>
+<div class="quick-action-btn" onclick="navigateTo('reports')"><span class="qa-icon">📄</span><span data-i18n="generate_report">Generate Report</span></div>
+<div class="quick-action-btn" onclick="navigateTo('backup')"><span class="qa-icon">💾</span><span data-i18n="backup_data">Backup Data</span></div>
+<div class="quick-action-btn" onclick="todayClosingReport()"><span class="qa-icon">📊</span><span>Closing Report</span></div>
+<div class="quick-action-btn" onclick="openBulkReminderModal()"><span class="qa-icon">🔔</span><span>Send Reminders</span></div>
+</div>
+
+<!-- Charts -->
+<div class="grid-2 mb-4">
+<div class="glass-card fade-in"><h3 class="text-sm mb-2" data-i18n="last_7_days">📊 Last 7 Days</h3><canvas id="barChart" height="200"></canvas></div>
+<div class="glass-card fade-in"><h3 class="text-sm mb-2" data-i18n="top_balances">🏆 Top 5 Outstanding</h3><div id="topBalances"></div></div>
+</div>
+
+<!-- Recent Transactions -->
+<div class="glass-card fade-in mb-4">
+<h3 class="mb-2" data-i18n="recent_transactions">📋 Recent Transactions</h3>
+<div id="recentTxns"></div>
+</div>
+
+<!-- Overdue Alerts -->
+<div class="glass-card fade-in" id="overdueAlerts" style="border-left:4px solid var(--danger);">
+<h3 class="mb-2 text-danger" data-i18n="overdue_alerts">⚠️ Overdue Alerts</h3>
+<div id="overdueList"></div>
+</div>
+</div>
+
+<!-- ========== CUSTOMERS PAGE ========== -->
+<div class="page" id="page-customers">
+<div class="section-header">
+<h1 data-i18n="all_customers">👥 All Customers</h1>
+<div class="flex gap-2">
+<button class="btn btn-primary btn-sm" onclick="openAddCustomer()">➕ <span data-i18n="add">Add</span></button>
+<select class="form-control" style="width:auto;padding:6px 10px;font-size:12px;" id="customerSort" onchange="renderCustomers()">
+<option value="name">A-Z</option>
+<option value="balance">Balance ↓</option>
+<option value="date">Recent</option>
+</select>
+</div>
+</div>
+<div class="filter-chips">
+<button class="chip active" data-filter="all" onclick="filterCustomers('all',this)" data-i18n="all">All</button>
+<button class="chip" data-filter="active" onclick="filterCustomers('active',this)" data-i18n="active">Active</button>
+<button class="chip" data-filter="zero" onclick="filterCustomers('zero',this)" data-i18n="cleared">Cleared</button>
+<button class="chip" data-filter="overdue" onclick="filterCustomers('overdue',this)" data-i18n="overdue">Overdue</button>
+<button class="chip" data-filter="blacklisted" onclick="filterCustomers('blacklisted',this)" data-i18n="blacklisted">Blacklisted</button>
+</div>
+<div id="customersList"></div>
+</div>
+
+<!-- ========== KHATA PAGE ========== -->
+<div class="page" id="page-khata">
+<div id="khataContent"></div>
+</div>
+
+<!-- ========== NEW ENTRY PAGE ========== -->
+<div class="page" id="page-newentry">
+<div class="section-header"><h1 data-i18n="new_udhaar_entry">📝 New Udhaar Entry</h1></div>
+<div class="glass-card mb-4">
+<div class="form-group">
+<label data-i18n="select_customer">Select Customer *</label>
+<select class="form-control" id="entryCustomer" onchange="onEntryCustomerSelect()">
+<option value="">-- Select --</option>
+</select>
+</div>
+<div id="entryCustomerInfo" class="hidden mb-4" style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);"></div>
+<div class="grid-2">
+<div class="form-group"><label data-i18n="date">Date</label><input type="date" class="form-control" id="entryDate"></div>
+<div class="form-group"><label data-i18n="due_date">Due Date</label><input type="date" class="form-control" id="entryDueDate"></div>
+</div>
+<div class="form-group"><label data-i18n="receipt_no">Receipt No</label><input type="text" class="form-control" id="entryReceipt" readonly></div>
+
+<h3 class="mb-2 mt-4" data-i18n="items">🛒 Items</h3>
+<div id="itemsList"></div>
+<button class="btn btn-outline btn-sm mt-2" onclick="addItemRow()">➕ <span data-i18n="add_item">Add Item</span></button>
+
+<div class="mt-4" style="padding:16px;border-radius:12px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);">
+<div class="flex justify-between mb-2"><span data-i18n="subtotal">Subtotal:</span><span id="entrySubtotal">Rs. 0</span></div>
+<div class="form-group" style="margin-bottom:8px;">
+<div class="flex gap-2 items-center">
+<label style="margin:0" data-i18n="discount">Discount:</label>
+<input type="number" class="form-control" id="entryDiscount" value="0" style="width:100px;" oninput="calcEntryTotal()">
+</div>
+</div>
+<div class="flex justify-between font-bold text-lg"><span data-i18n="total">Total:</span><span id="entryTotal">Rs. 0</span></div>
+<hr style="border-color:var(--card-border);margin:12px 0;">
+<div class="flex justify-between text-sm"><span data-i18n="previous_balance">Previous Balance:</span><span id="entryPrevBal">Rs. 0</span></div>
+<div class="flex justify-between font-bold text-lg mt-2"><span data-i18n="new_balance">New Balance:</span><span id="entryNewBal">Rs. 0</span></div>
+</div>
+
+<div class="form-group mt-4"><label data-i18n="notes">Notes</label><textarea class="form-control" id="entryNotes" rows="2"></textarea></div>
+
+<div class="flex gap-2 mt-4 flex-wrap">
+<button class="btn btn-primary btn-lg" onclick="saveEntry()">💾 <span data-i18n="save">Save</span></button>
+<button class="btn btn-success btn-lg" onclick="saveEntry(true)">💾📱 <span data-i18n="save_whatsapp">Save & WhatsApp</span></button>
+<button class="btn btn-outline" onclick="navigateTo('dashboard')">❌ <span data-i18n="cancel">Cancel</span></button>
+</div>
+</div>
+</div>
+
+<!-- ========== PAYMENT PAGE ========== -->
+<div class="page" id="page-payment">
+<div class="section-header"><h1 data-i18n="receive_payment">💰 Receive Payment</h1></div>
+<div class="glass-card">
+<div class="form-group">
+<label data-i18n="select_customer">Select Customer *</label>
+<select class="form-control" id="payCustomer" onchange="onPayCustomerSelect()">
+<option value="">-- Select --</option>
+</select>
+</div>
+<div id="payCustomerInfo" class="hidden mb-4" style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);"></div>
+<div class="grid-2">
+<div class="form-group"><label data-i18n="amount">Amount *</label><input type="number" class="form-control" id="payAmount" oninput="calcPayment()"></div>
+<div class="form-group"><label data-i18n="payment_method">Payment Method</label>
+<select class="form-control" id="payMethod">
+<option value="Cash">💵 Cash</option>
+<option value="EasyPaisa">💚 EasyPaisa</option>
+<option value="JazzCash">💛 JazzCash</option>
+<option value="Bank Transfer">🏦 Bank Transfer</option>
+<option value="Other">Other</option>
+</select></div>
+</div>
+<div class="grid-2">
+<div class="form-group"><label data-i18n="date">Date</label><input type="date" class="form-control" id="payDate"></div>
+<div class="form-group"><label>Reference ID</label><input type="text" class="form-control" id="payRef" placeholder="Optional"></div>
+</div>
+<div class="form-group"><label data-i18n="receipt_no">Receipt No</label><input type="text" class="form-control" id="payReceipt" readonly></div>
+<div class="form-group"><label data-i18n="notes">Notes</label><textarea class="form-control" id="payNotes" rows="2"></textarea></div>
+
+<div id="payCalc" class="hidden mt-4" style="padding:16px;border-radius:12px;background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.2);">
+<div class="flex justify-between mb-2"><span data-i18n="current_balance">Current Balance:</span><span id="payCurrentBal">Rs. 0</span></div>
+<div class="flex justify-between mb-2"><span data-i18n="paying">Paying:</span><span id="payPaying">Rs. 0</span></div>
+<div class="flex justify-between font-bold text-lg"><span data-i18n="remaining">Remaining:</span><span id="payRemaining">Rs. 0</span></div>
+<div class="text-sm text-secondary-c mt-2" id="payPercent"></div>
+</div>
+
+<div class="flex gap-2 mt-4 flex-wrap">
+<button class="btn btn-success btn-lg" onclick="savePayment()">💾 <span data-i18n="save_payment">Save Payment</span></button>
+<button class="btn btn-primary btn-lg" onclick="savePayment(true)">💾📱 <span data-i18n="save_whatsapp">Save & WhatsApp</span></button>
+<button class="btn btn-outline" onclick="navigateTo('dashboard')">❌ <span data-i18n="cancel">Cancel</span></button>
+</div>
+</div>
+</div>
+
+<!-- ========== SEARCH PAGE ========== -->
+<div class="page" id="page-search">
+<div class="section-header"><h1 data-i18n="search">🔍 Search</h1></div>
+<div class="search-box"><input type="text" id="searchInput" placeholder="Search customers, receipts, items..." oninput="performSearch()"></div>
+<div class="filter-chips">
+<button class="chip active" onclick="searchFilter('all',this)" data-i18n="all">All</button>
+<button class="chip" onclick="searchFilter('active',this)" data-i18n="active">Active</button>
+<button class="chip" onclick="searchFilter('overdue',this)" data-i18n="overdue">Overdue</button>
+<button class="chip" onclick="searchFilter('zero',this)" data-i18n="cleared">Cleared</button>
+<button class="chip" onclick="searchFilter('blacklisted',this)" data-i18n="blacklisted">Blacklisted</button>
+</div>
+<div id="searchResults"></div>
+</div>
+
+<!-- ========== REPORTS PAGE ========== -->
+<div class="page" id="page-reports">
+<div class="section-header"><h1 data-i18n="reports">📊 Reports</h1></div>
+<div class="tabs">
+<button class="tab active" onclick="switchReportTab('daily',this)" data-i18n="daily">Daily</button>
+<button class="tab" onclick="switchReportTab('monthly',this)" data-i18n="monthly">Monthly</button>
+<button class="tab" onclick="switchReportTab('outstanding',this)" data-i18n="outstanding_r">Outstanding</button>
+<button class="tab" onclick="switchReportTab('blacklist',this)" data-i18n="blacklist_r">Blacklist</button>
+</div>
+<div id="reportContent"></div>
+</div>
+
+<!-- ========== SETTINGS PAGE ========== -->
+<div class="page" id="page-settings">
+<div class="section-header"><h1 data-i18n="settings">⚙️ Settings</h1></div>
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="app_settings">App Settings</h3>
+<div class="flex justify-between items-center mb-4">
+<span data-i18n="language">Language</span>
+<button class="lang-toggle" onclick="toggleLanguage()" id="langBtnSettings">English / اردو</button>
+</div>
+<div class="form-group"><label data-i18n="default_due_days">Default Due Days</label><input type="number" class="form-control" id="settingDueDays" value="30" onchange="saveSetting('defaultDueDays',this.value)"></div>
+<div class="form-group"><label data-i18n="currency">Currency Symbol</label><input type="text" class="form-control" id="settingCurrency" value="Rs." onchange="saveSetting('currency',this.value)"></div>
+</div>
+
+<!-- Security Settings -->
+<div class="glass-card mb-4" style="border-left:3px solid var(--danger);">
+<h3 class="mb-4">🔐 Security Settings</h3>
+<p class="text-sm text-secondary-c mb-4">Change your login credentials. Make sure to remember your new password!</p>
+<div class="grid-2">
+<div class="form-group">
+<label>New Username</label>
+<input type="text" class="form-control" id="newUsername" placeholder="Enter new username">
+</div>
+<div class="form-group">
+<label>New Password</label>
+<input type="password" class="form-control" id="newPassword" placeholder="Enter new password (min 4 chars)">
+</div>
+</div>
+<div class="flex gap-2 flex-wrap">
+<button class="btn btn-primary btn-sm" onclick="updateLoginCredentials()">🔑 Update Credentials</button>
+<button class="btn btn-danger btn-sm" onclick="resetToDefaultCredentials()">🗑️ Reset & Create New Account</button>
+</div>
+<p class="text-sm text-secondary-c mt-3" style="opacity:0.6;">⚠️ Remember your credentials - there is no password recovery option!</p>
+</div>
+
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="shop_timings">🕐 Shop Timings</h3>
+<div class="text-sm text-secondary-c">
+<p>Mon-Thu: 7:30 AM - 1:00 PM | 4:00 PM - 8:00 PM</p>
+<p>Friday: Morning open, Evening closed</p>
+<p>Sat-Sun: 7:30 AM - 1:00 PM | 4:00 PM - 8:00 PM</p>
+</div>
+</div>
+
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="shop_info">🏪 Shop Info</h3>
+<div class="text-sm text-secondary-c">
+<p>📱 Phone: 0320-7789641</p>
+<p>📱 WhatsApp: 0320-7789641</p>
+<p>💚 EasyPaisa: 0321-6569455</p>
+<p>💛 JazzCash: 0321-6569455</p>
+<p>📧 hassaanvarietystore@gmail.com</p>
+<p>📍 Main Street, Near Farooqi Masjid, Chattal, Chakwal</p>
+<p class="mt-2"><a href="https://web.facebook.com/profile.php?id=100085470305528" target="_blank" style="color:var(--primary);">Facebook Page</a></p>
+<p><a href="https://maps.app.goo.gl/njnvZLqf3QwFvJ118" target="_blank" style="color:var(--primary);">Google Maps</a></p>
+</div>
+</div>
+
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="audit_log">📋 Audit Log</h3>
+<div id="auditLogList" style="max-height:300px;overflow-y:auto;"></div>
+</div>
+
+<div class="glass-card">
+<h3 class="mb-2">About</h3>
+<p class="text-sm text-secondary-c">Version 1.0 • Digital Khata System</p>
+<p class="text-sm text-secondary-c">Data size: <span id="dataSize">0</span> KB</p>
+</div>
+</div>
+
+<!-- ========== BACKUP PAGE ========== -->
+<div class="page" id="page-backup">
+<div class="section-header"><h1 data-i18n="backup_restore">💾 Backup & Restore</h1></div>
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="export">📥 Export</h3>
+<div class="flex gap-2 flex-wrap">
+<button class="btn btn-primary" onclick="exportJSON()">📥 Export JSON</button>
+<button class="btn btn-success" onclick="exportCSV()">📊 Export CSV</button>
+</div>
+</div>
+<div class="glass-card mb-4">
+<h3 class="mb-4" data-i18n="import">📤 Import</h3>
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+<button class="btn btn-warning" onclick="document.getElementById('importFile').click()">📤 Import JSON Backup</button>
+<p class="text-sm text-secondary-c mt-2" data-i18n="import_warning">⚠️ Importing will replace all existing data.</p>
+</div>
+<div class="glass-card">
+<h3 class="mb-4" data-i18n="data_stats">📊 Data Statistics</h3>
+<div id="backupStats" class="text-sm text-secondary-c"></div>
+</div>
+</div>
+
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal" id="modalContent"></div>
+</div>
+
+<!-- Warning Overlay -->
+<div class="warning-overlay" id="warningOverlay"></div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- Print Area -->
+<div class="print-area" id="printArea"></div>
+
+<script>
+// ============================================================
+// AUTHENTICATION SYSTEM - Signup & Login Gateway
+// ============================================================
+
+/**
+ * Auth-screen language state
+ * Defaults to English; independent from the main app's language toggle
+ */
+let authLang = 'en';
+
+/**
+ * Bilingual error/message dictionary for auth screens
+ */
+const AUTH_MESSAGES = {
+    username_short:   { en: 'Username must be at least 3 characters',                       ur: 'صارف نام کم از کم 3 حروف کا ہونا چاہیے' },
+    email_invalid:    { en: 'Please enter a valid email address',                           ur: 'براہ کرم ایک درست ای میل ایڈریس درج کریں' },
+    email_required:   { en: 'Email address is required for password recovery',              ur: 'پاس ورڈ کی بازیابی کے لیے ای میل ضروری ہے' },
+    email_no_match:   { en: 'This email does not match our records',                        ur: 'یہ ای میل ہمارے ریکارڈ سے مماثل نہیں ہے' },
+    password_short:   { en: 'Password must be at least 4 characters',                       ur: 'پاس ورڈ کم از کم 4 حروف کا ہونا چاہیے' },
+    password_mismatch:{ en: 'Passwords do not match',                                       ur: 'پاس ورڈ مماثل نہیں ہیں' },
+    fields_required:  { en: 'Please fill all fields correctly',                             ur: 'براہ کرم تمام خانے صحیح طریقے سے پُر کریں' },
+    invalid_creds:    { en: 'Invalid Username or Password',                                 ur: 'غلط صارف نام یا پاس ورڈ' },
+    match_yes:        { en: 'Passwords match!',                                             ur: 'پاس ورڈ مماثل ہیں!' },
+    match_no:         { en: "Passwords don't match",                                        ur: 'پاس ورڈ مماثل نہیں' },
+    creating:         { en: 'Creating Account...',                                          ur: 'اکاؤنٹ بن رہا ہے...' },
+    verifying:        { en: 'Verifying...',                                                 ur: 'تصدیق ہو رہی ہے...' },
+    verifying_email:  { en: 'Verifying Email...',                                           ur: 'ای میل کی تصدیق ہو رہی ہے...' },
+    reset_success:    { en: 'Password reset successful! Logging you in...',                 ur: 'پاس ورڈ کامیابی سے تبدیل ہو گیا! لاگ ان ہو رہا ہے...' }
+};
+
+/**
+ * Toggle auth-screen language between English and Urdu
+ * Swaps all [data-auth-en] text content and [data-ph-*] placeholders
+ */
+function toggleAuthLang() {
+    authLang = (authLang === 'en') ? 'ur' : 'en';
+
+    // Update toggle button label
+    document.getElementById('authLangLabel').textContent = (authLang === 'en') ? 'اردو' : 'English';
+
+    // Set direction on the card
+    const card = document.querySelector('.login-card');
+    card.style.direction = (authLang === 'ur') ? 'rtl' : 'ltr';
+
+    // Swap visible text on every [data-auth-en] element
+    document.querySelectorAll('[data-auth-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-auth-' + authLang);
+    });
+
+    // Swap placeholders on every [data-ph-en] input
+    document.querySelectorAll('[data-ph-en]').forEach(el => {
+        el.placeholder = el.getAttribute('data-ph-' + authLang);
+    });
+
+    // Apply Urdu font to note blocks when in Urdu mode
+    ['signupNote', 'recoveryNote'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.fontFamily = (authLang === 'ur') ? "'Noto Nastaliq Urdu',serif" : 'inherit';
+    });
+
+    // Re-render password match indicator if visible
+    checkPasswordMatch();
+
+    // Keep the toggle button LTR so it stays in place
+    document.getElementById('authLangToggle').style.direction = 'ltr';
+}
+
+/**
+ * Authentication Configuration
+ * Credentials are stored in localStorage for offline use
+ */
+const AUTH_CONFIG = {
+    // Storage keys
+    sessionKey: 'hvs_auth_session',
+    credentialsKey: 'hvs_auth_credentials'
+};
+
+/**
+ * Check if credentials have been set up (first-time check)
+ * @returns {boolean} True if admin credentials exist
+ */
+function hasCredentialsSetup() {
+    const stored = localStorage.getItem(AUTH_CONFIG.credentialsKey);
+    return stored !== null && stored !== '';
+}
+
+/**
+ * Check if user is authenticated
+ * @returns {boolean} True if user has valid session
+ */
+function isAuthenticated() {
+    const session = localStorage.getItem(AUTH_CONFIG.sessionKey);
+    if (!session) return false;
+    
+    try {
+        const sessionData = JSON.parse(session);
+        // Check if session is valid and not expired (30 days)
+        const now = Date.now();
+        const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+        if (sessionData.timestamp && (now - sessionData.timestamp) < thirtyDays) {
+            return true;
+        }
+        // Session expired, clear it
+        localStorage.removeItem(AUTH_CONFIG.sessionKey);
+        return false;
+    } catch (e) {
+        return false;
+    }
+}
+
+/**
+ * Get stored credentials
+ * @returns {Object|null} Username and password or null if not set
+ */
+function getStoredCredentials() {
+    const stored = localStorage.getItem(AUTH_CONFIG.credentialsKey);
+    if (stored) {
+        try {
+            return JSON.parse(stored);
+        } catch (e) {
+            return null;
+        }
+    }
+    return null;
+}
+
+/**
+ * Simple hash function for session (basic obfuscation)
+ */
+function simpleHash(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return hash.toString(36);
+}
+
+/**
+ * Show specific auth view (signup, login, or success)
+ * @param {string} viewName - 'signup', 'login', or 'success'
+ */
+function showAuthView(viewName) {
+    // Hide all views
+    document.querySelectorAll('.auth-view').forEach(view => {
+        view.classList.remove('active');
+    });
+
+    // Show requested view
+    const targetView = document.getElementById(viewName + 'View');
+    if (targetView) {
+        targetView.classList.add('active');
+    }
+
+    // Clear all error states when switching views
+    document.querySelectorAll('.login-error').forEach(el => el.classList.remove('show'));
+
+    // Reset recovery forms when navigating away from recovery
+    if (viewName !== 'recovery') {
+        const step1 = document.getElementById('recoveryFormStep1');
+        const step2 = document.getElementById('recoveryFormStep2');
+        if (step1) { step1.style.display = ''; step1.reset(); }
+        if (step2) { step2.style.display = 'none'; step2.reset(); }
+    }
+
+    // Focus appropriate field
+    setTimeout(() => {
+        if (viewName === 'signup') {
+            const f = document.getElementById('signupUsername');
+            if (f) f.focus();
+        } else if (viewName === 'login') {
+            const f = document.getElementById('loginUsername');
+            if (f) f.focus();
+        } else if (viewName === 'recovery') {
+            const f = document.getElementById('recoveryEmail');
+            if (f) f.focus();
+        }
+    }, 300);
+}
+
+/**
+ * Check authentication state on app load
+ * Determines whether to show signup, login, or main app
+ */
+function checkAuthOnLoad() {
+    const loginOverlay = document.getElementById('loginOverlay');
+    
+    if (isAuthenticated()) {
+        // User is logged in, hide auth overlay and show app
+        loginOverlay.classList.add('hidden');
+    } else if (!hasCredentialsSetup()) {
+        // First time user - show signup screen
+        loginOverlay.classList.remove('hidden');
+        showAuthView('signup');
+    } else {
+        // Has credentials but not logged in - show login screen
+        loginOverlay.classList.remove('hidden');
+        showAuthView('login');
+    }
+}
+
+/**
+ * Show an auth error with the correct language
+ * @param {HTMLElement} errorDiv - The error container
+ * @param {string} msgKey      - Key in AUTH_MESSAGES
+ * @param {HTMLElement} focusEl - Field to focus
+ */
+function showAuthError(errorDiv, msgKey, focusEl) {
+    const textEl = errorDiv.querySelector('span');
+    if (textEl) textEl.textContent = AUTH_MESSAGES[msgKey][authLang];
+    errorDiv.classList.add('show');
+    // Shake the card
+    const card = document.querySelector('.login-card');
+    card.style.animation = 'none';
+    requestAnimationFrame(() => { card.style.animation = 'errorShake 0.5s ease'; });
+    if (focusEl) focusEl.focus();
+}
+
+/**
+ * Handle first-time signup form submission
+ * @param {Event} event - Form submit event
+ */
+function handleSignup(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('signupUsername').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('signupConfirmPassword').value;
+    const errorDiv = document.getElementById('signupError');
+    const signupBtn = document.getElementById('signupBtn');
+
+    // Reset error state
+    errorDiv.classList.remove('show');
+
+    // Validation
+    if (!username || username.length < 3) {
+        showAuthError(errorDiv, 'username_short', document.getElementById('signupUsername'));
+        return;
+    }
+
+    // Email is required for password recovery
+    if (!email) {
+        showAuthError(errorDiv, 'email_required', document.getElementById('signupEmail'));
+        return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAuthError(errorDiv, 'email_invalid', document.getElementById('signupEmail'));
+        return;
+    }
+
+    if (!password || password.length < 4) {
+        showAuthError(errorDiv, 'password_short', document.getElementById('signupPassword'));
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showAuthError(errorDiv, 'password_mismatch', document.getElementById('signupConfirmPassword'));
+        return;
+    }
+
+    // Disable button during processing
+    signupBtn.disabled = true;
+    signupBtn.innerHTML = '<span>⏳</span><span>' + AUTH_MESSAGES.creating[authLang] + '</span>';
+    
+    // Simulate processing delay for UX
+    setTimeout(() => {
+        // Save credentials (email is optional)
+        const credentials = {
+            username: username,
+            email: email || '',
+            password: password,
+            createdAt: new Date().toISOString()
+        };
+        localStorage.setItem(AUTH_CONFIG.credentialsKey, JSON.stringify(credentials));
+        
+        // Show success view
+        showAuthView('success');
+        
+        // Auto-login after showing success
+        setTimeout(() => {
+            // Create session
+            const sessionData = {
+                username: username,
+                timestamp: Date.now(),
+                hash: simpleHash(username + Date.now())
+            };
+            localStorage.setItem(AUTH_CONFIG.sessionKey, JSON.stringify(sessionData));
+            
+            // Hide overlay
+            document.getElementById('loginOverlay').classList.add('hidden');
+            
+            // Show welcome toast
+            setTimeout(() => {
+                showToast('🎉 Welcome to Digital Khata! Account created successfully.', 'success');
+            }, 300);
+            
+            // Log the action
+            addAudit('SIGNUP', `Admin account created: ${username}`);
+            
+        }, 2000);
+        
+    }, 800);
+}
+
+/**
+ * Handle login form submission
+ * @param {Event} event - Form submit event
+ */
+function handleLogin(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // Validation - check empty fields
+    if (!username || !password) {
+        showAuthError(errorDiv, 'fields_required', null);
+        return;
+    }
+
+    // Disable button during validation
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<span>⏳</span><span>' + AUTH_MESSAGES.verifying[authLang] + '</span>';
+    
+    // Simulate small delay for UX
+    setTimeout(() => {
+        const credentials = getStoredCredentials();
+        
+        // Check if credentials exist
+        if (!credentials) {
+            // No credentials found - redirect to signup
+            showAuthView('signup');
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = '<span>🔓</span><span>Access Khata</span><span class="btn-urdu">/ لاگ ان کریں</span>';
+            return;
+        }
+        
+        // Validate credentials
+        if (username === credentials.username && password === credentials.password) {
+            // Success - Create session
+            const sessionData = {
+                username: username,
+                timestamp: Date.now(),
+                hash: simpleHash(username + Date.now())
+            };
+            localStorage.setItem(AUTH_CONFIG.sessionKey, JSON.stringify(sessionData));
+            
+            // Hide login overlay with animation
+            document.getElementById('loginOverlay').classList.add('hidden');
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+            errorDiv.classList.remove('show');
+            
+            // Show success toast
+            setTimeout(() => {
+                showToast('✅ Welcome back! Khata unlocked.', 'success');
+            }, 500);
+            
+            // Log the action
+            addAudit('LOGIN', `User ${username} logged in`);
+            
+        } else {
+            // Failed - Show error in current auth language
+            showAuthError(errorDiv, 'invalid_creds', null);
+
+            // Clear password field
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginPassword').focus();
+        }
+
+        // Re-enable button with current language text
+        loginBtn.disabled = false;
+        const btnLabel = (authLang === 'ur') ? 'لاگ ان کریں' : 'Access Khata';
+        loginBtn.innerHTML = '<span>🔓</span><span>' + btnLabel + '</span>';
+        
+    }, 600);
+}
+
+/**
+ * Handle logout - Clear session and show login screen
+ */
+function handleLogout() {
+    // Confirm logout
+    if (!confirm('🔒 Lock Khata?\n\nAre you sure you want to logout?\nکیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟')) {
+        return;
+    }
+    
+    // Clear session
+    localStorage.removeItem(AUTH_CONFIG.sessionKey);
+    
+    // Show login overlay and login view
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    showAuthView('login');
+    
+    // Close sidebar on mobile
+    closeSidebar();
+    
+    // Reset to dashboard
+    navigateTo('dashboard');
+    
+    // Log the action
+    addAudit('LOGOUT', 'User logged out');
+    
+    // Show toast
+    showToast('🔒 Khata locked. Please login again.', 'info');
+}
+
+/**
+ * Toggle password visibility for login form
+ */
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('loginPassword');
+    const toggleBtn = document.querySelector('#loginView .password-toggle');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        if (toggleBtn) toggleBtn.textContent = '🙈';
+    } else {
+        passwordInput.type = 'password';
+        if (toggleBtn) toggleBtn.textContent = '👁️';
+    }
+}
+
+/**
+ * Toggle password visibility for signup form
+ * @param {string} fieldId - ID of the password field
+ */
+function toggleSignupPasswordVisibility(fieldId) {
+    const passwordInput = document.getElementById(fieldId);
+    const toggleBtn = passwordInput.parentElement.querySelector('.password-toggle');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        if (toggleBtn) toggleBtn.textContent = '🙈';
+    } else {
+        passwordInput.type = 'password';
+        if (toggleBtn) toggleBtn.textContent = '👁️';
+    }
+}
+
+/**
+ * Check if passwords match during signup (live validation)
+ * Uses authLang for the correct language
+ */
+function checkPasswordMatch() {
+    const pw = document.getElementById('signupPassword');
+    const cpw = document.getElementById('signupConfirmPassword');
+    const indicator = document.getElementById('passwordMatchIndicator');
+
+    if (!pw || !cpw || !indicator) return;
+
+    const password = pw.value;
+    const confirmPassword = cpw.value;
+
+    if (!confirmPassword) {
+        indicator.classList.remove('show', 'match', 'no-match');
+        return;
+    }
+
+    indicator.classList.add('show');
+
+    if (password === confirmPassword) {
+        indicator.classList.remove('no-match');
+        indicator.classList.add('match');
+        indicator.innerHTML = '<span>✓</span><span>' + AUTH_MESSAGES.match_yes[authLang] + '</span>';
+    } else {
+        indicator.classList.remove('match');
+        indicator.classList.add('no-match');
+        indicator.innerHTML = '<span>✗</span><span>' + AUTH_MESSAGES.match_no[authLang] + '</span>';
+    }
+}
+
+/**
+ * Recovery Step 1: Verify the email against stored credentials
+ */
+function handleRecoveryStep1(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('recoveryEmail').value.trim();
+    const errorDiv = document.getElementById('recoveryError');
+    const btn = document.getElementById('recoveryBtn1');
+
+    errorDiv.classList.remove('show');
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAuthError(errorDiv, 'email_invalid', document.getElementById('recoveryEmail'));
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳</span><span>' + AUTH_MESSAGES.verifying_email[authLang] + '</span>';
+
+    setTimeout(() => {
+        const creds = getStoredCredentials();
+
+        if (creds && creds.email && creds.email.toLowerCase() === email.toLowerCase()) {
+            // Email matches — show step 2
+            document.getElementById('recoveryFormStep1').style.display = 'none';
+            document.getElementById('recoveryFormStep2').style.display = 'flex';
+            document.getElementById('recoveryNewUsername').value = creds.username;
+            document.getElementById('recoveryNewUsername').focus();
+            addAudit('RECOVERY_EMAIL_VERIFIED', 'Email verified for password reset');
+        } else {
+            showAuthError(errorDiv, 'email_no_match', document.getElementById('recoveryEmail'));
+        }
+
+        btn.disabled = false;
+        const lbl = (authLang === 'ur') ? 'ای میل کی تصدیق کریں' : 'Verify Email';
+        btn.innerHTML = '<span>📧</span><span>' + lbl + '</span>';
+    }, 800);
+}
+
+/**
+ * Recovery Step 2: Save new username + password and auto-login
+ */
+function handleRecoveryStep2(event) {
+    event.preventDefault();
+
+    const newUsername = document.getElementById('recoveryNewUsername').value.trim();
+    const newPassword = document.getElementById('recoveryNewPassword').value;
+    const confirmPassword = document.getElementById('recoveryConfirmPassword').value;
+    const errorDiv = document.getElementById('recoveryError2');
+
+    errorDiv.classList.remove('show');
+
+    if (!newUsername || newUsername.length < 3) {
+        showAuthError(errorDiv, 'username_short', document.getElementById('recoveryNewUsername'));
+        return;
+    }
+    if (!newPassword || newPassword.length < 4) {
+        showAuthError(errorDiv, 'password_short', document.getElementById('recoveryNewPassword'));
+        return;
+    }
+    if (newPassword !== confirmPassword) {
+        showAuthError(errorDiv, 'password_mismatch', document.getElementById('recoveryConfirmPassword'));
+        return;
+    }
+
+    // Update credentials (keep the same email)
+    const creds = getStoredCredentials();
+    const updatedCreds = {
+        username: newUsername,
+        email: creds.email,
+        password: newPassword,
+        updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem(AUTH_CONFIG.credentialsKey, JSON.stringify(updatedCreds));
+
+    // Auto-login
+    const sessionData = {
+        username: newUsername,
+        timestamp: Date.now(),
+        hash: simpleHash(newUsername + Date.now())
+    };
+    localStorage.setItem(AUTH_CONFIG.sessionKey, JSON.stringify(sessionData));
+
+    addAudit('PASSWORD_RESET', 'Password reset via email recovery for: ' + newUsername);
+
+    // Hide overlay
+    document.getElementById('loginOverlay').classList.add('hidden');
+
+    // Reset recovery forms for next time
+    document.getElementById('recoveryFormStep1').style.display = '';
+    document.getElementById('recoveryFormStep2').style.display = 'none';
+    document.getElementById('recoveryFormStep1').reset();
+    document.getElementById('recoveryFormStep2').reset();
+
+    setTimeout(() => {
+        showToast('✅ ' + AUTH_MESSAGES.reset_success[authLang], 'success');
+    }, 400);
+}
+
+/**
+ * Change admin credentials
+ * @param {string} newUsername - New username
+ * @param {string} newPassword - New password
+ */
+function changeCredentials(newUsername, newPassword) {
+    if (!newUsername || !newPassword) {
+        showToast('❌ Username and password required!', 'error');
+        return false;
+    }
+
+    if (newPassword.length < 4) {
+        showToast('❌ Password must be at least 4 characters!', 'error');
+        return false;
+    }
+
+    // Preserve existing email when updating from Settings
+    const existing = getStoredCredentials();
+    const credentials = {
+        username: newUsername.trim(),
+        email: existing ? existing.email : '',
+        password: newPassword,
+        updatedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(AUTH_CONFIG.credentialsKey, JSON.stringify(credentials));
+    addAudit('CREDENTIALS_CHANGED', 'Admin credentials updated');
+    showToast('✅ Login credentials updated!', 'success');
+    return true;
+}
+
+/**
+ * Update login credentials from Settings page
+ */
+function updateLoginCredentials() {
+    const newUsername = document.getElementById('newUsername').value.trim();
+    const newPassword = document.getElementById('newPassword').value;
+    
+    if (!newUsername && !newPassword) {
+        showToast('⚠️ Enter at least username or password to update!', 'error');
+        return;
+    }
+    
+    const currentCreds = getStoredCredentials();
+    
+    if (!currentCreds) {
+        showToast('❌ No credentials found. Please logout and signup again.', 'error');
+        return;
+    }
+    
+    // Use current values if new ones not provided
+    const finalUsername = newUsername || currentCreds.username;
+    const finalPassword = newPassword || currentCreds.password;
+    
+    if (finalPassword.length < 4) {
+        showToast('❌ Password must be at least 4 characters!', 'error');
+        return;
+    }
+    
+    // Confirm the change
+    if (!confirm(`🔐 Update Login Credentials?\n\nNew Username: ${finalUsername}\nNew Password: ${'•'.repeat(finalPassword.length)}\n\nMake sure to remember these!`)) {
+        return;
+    }
+    
+    // Save new credentials
+    const success = changeCredentials(finalUsername, finalPassword);
+    
+    if (success) {
+        // Clear the input fields
+        document.getElementById('newUsername').value = '';
+        document.getElementById('newPassword').value = '';
+        
+        // Show success message
+        showModal(`
+            <h2>✅ Credentials Updated!</h2>
+            <div class="glass-card" style="background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);padding:16px;margin:16px 0;">
+                <p><strong>Username:</strong> ${finalUsername}</p>
+                <p><strong>Password:</strong> ${'•'.repeat(finalPassword.length)}</p>
+            </div>
+            <p class="text-sm text-secondary-c">Please remember these credentials. You will need them to login next time.</p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeModal()">Got it!</button>
+            </div>
+        `);
+    }
+}
+
+/**
+ * Reset credentials - removes saved credentials and forces new signup
+ */
+function resetToDefaultCredentials() {
+    if (!confirm('⚠️ Reset Credentials?\n\nThis will delete your current login and require you to create a new account.\n\nAre you sure?')) {
+        return;
+    }
+    
+    // Remove credentials and session
+    localStorage.removeItem(AUTH_CONFIG.credentialsKey);
+    localStorage.removeItem(AUTH_CONFIG.sessionKey);
+    
+    addAudit('CREDENTIALS_RESET', 'Credentials deleted - new signup required');
+    showToast('✅ Credentials cleared. You will need to create a new account.', 'info');
+    
+    // Clear input fields
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newPassword').value = '';
+    
+    // Show signup screen
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    showAuthView('signup');
+}
+
+// ===================== DATA LAYER =====================
+const SHOP = {
+name: 'HASSAAN VARIETY STORE',
+urdu: 'حسان ورائٹی اسٹور',
+owner: 'Muhammad Sajjad',
+tagline: '"NOT WE HAVE BUT YOU CAN CREATE"',
+phone: '03207789641',
+whatsapp: '03207789641',
+easypaisa: '0321-6569455',
+jazzcash: '0321-6569455',
+email: 'hassaanvarietystore@gmail.com',
+address: 'Main Street, Near Farooqi Masjid, Chattal, Chakwal, Pakistan',
+facebook: 'https://web.facebook.com/profile.php?id=100085470305528',
+maps: 'https://maps.app.goo.gl/njnvZLqf3QwFvJ118',
+established: 2020
+};
+
+const i18n = {
+en: {
+dashboard:'Dashboard',customers:'Customers',new_entry:'New Entry',payments:'Payments',search:'Search',reports:'Reports',settings:'Settings',backup:'Backup & Restore',home:'Home',add:'Add',pay:'Pay',shop_name_display:'HASSAAN VARIETY STORE',today_summary:"📅 Today's Summary",today_udhaar:"Today's Udhaar",today_payments:"Today's Payments",new_customers_today:'New Customers Today',transactions_today:'Transactions Today',overall_summary:'📊 Overall Summary',total_customers:'Total Customers',total_outstanding:'Total Outstanding',paid_this_month:'Paid This Month',zero_balance:'Zero Balance',blacklisted:'Blacklisted',overdue:'Overdue',quick_actions:'⚡ Quick Actions',add_customer:'Add Customer',new_udhaar:'New Udhaar',receive_payment:'Receive Payment',search_customer:'Search Customer',generate_report:'Generate Report',backup_data:'Backup Data',last_7_days:'📊 Last 7 Days',top_balances:'🏆 Top 5 Outstanding',recent_transactions:'📋 Recent Transactions',overdue_alerts:'⚠️ Overdue Alerts',all_customers:'👥 All Customers',all:'All',active:'Active',cleared:'Cleared',new_udhaar_entry:'📝 New Udhaar Entry',select_customer:'Select Customer *',date:'Date',due_date:'Due Date',receipt_no:'Receipt No',items:'🛒 Items',add_item:'Add Item',subtotal:'Subtotal:',discount:'Discount:',total:'Total:',previous_balance:'Previous Balance:',new_balance:'New Balance:',notes:'Notes',save:'Save',save_whatsapp:'Save & WhatsApp',cancel:'Cancel',save_payment:'Save Payment',amount:'Amount *',payment_method:'Payment Method',current_balance:'Current Balance:',paying:'Paying:',remaining:'Remaining:',daily:'Daily',monthly:'Monthly',outstanding_r:'Outstanding',blacklist_r:'Blacklist',app_settings:'App Settings',language:'Language',default_due_days:'Default Due Days',currency:'Currency Symbol',shop_timings:'🕐 Shop Timings',shop_info:'🏪 Shop Info',audit_log:'📋 Audit Log',backup_restore:'💾 Backup & Restore',export:'📥 Export',import:'📤 Import',import_warning:'⚠️ Importing will replace all existing data.',data_stats:'📊 Data Statistics',name:'Name',father:'Father',mohalla:'Mohalla',phone:'Phone',whatsapp_num:'WhatsApp',tag:'Tag',credit_limit:'Credit Limit',blacklist_reason:'Blacklist Reason',save_customer:'Save Customer',edit_customer:'Edit Customer',delete:'Delete',confirm_delete:'Are you sure?',view_khata:'View Khata',add_entry:'Add Entry',total_udhaar:'Total Udhaar',total_paid:'Total Paid',outstanding_balance:'Outstanding Balance'
+},
+ur: {
+dashboard:'ڈیش بورڈ',customers:'گاہک',new_entry:'نئی اندراج',payments:'ادائیگی',search:'تلاش',reports:'رپورٹ',settings:'ترتیبات',backup:'بیک اپ',home:'ہوم',add:'شامل کریں',pay:'ادائیگی',shop_name_display:'حسان ورائٹی اسٹور',today_summary:"📅 آج کا خلاصہ",today_udhaar:'آج کا ادھار',today_payments:'آج کی ادائیگیاں',new_customers_today:'آج کے نئے گاہک',transactions_today:'آج کے لین دین',overall_summary:'📊 مجموعی خلاصہ',total_customers:'کل گاہک',total_outstanding:'کل باقی رقم',paid_this_month:'اس ماہ ادا شدہ',zero_balance:'صفر بقایا',blacklisted:'بلیک لسٹ',overdue:'میعاد ختم',quick_actions:'⚡ فوری ایکشن',add_customer:'گاہک شامل کریں',new_udhaar:'نیا ادھار',receive_payment:'ادائیگی وصول کریں',search_customer:'گاہک تلاش کریں',generate_report:'رپورٹ بنائیں',backup_data:'بیک اپ',last_7_days:'📊 گزشتہ 7 دن',top_balances:'🏆 سب سے زیادہ بقایا',recent_transactions:'📋 حالیہ لین دین',overdue_alerts:'⚠️ میعاد ختم الرٹس',all_customers:'👥 تمام گاہک',all:'سب',active:'فعال',cleared:'صاف',new_udhaar_entry:'📝 نیا ادھار اندراج',select_customer:'گاہک منتخب کریں *',date:'تاریخ',due_date:'آخری تاریخ',receipt_no:'رسید نمبر',items:'🛒 اشیاء',add_item:'شے شامل کریں',subtotal:'ذیلی کل:',discount:'چھوٹ:',total:'کل:',previous_balance:'پچھلا بقایا:',new_balance:'نیا بقایا:',notes:'نوٹس',save:'محفوظ کریں',save_whatsapp:'محفوظ اور واٹس ایپ',cancel:'منسوخ',save_payment:'ادائیگی محفوظ کریں',amount:'رقم *',payment_method:'ادائیگی کا طریقہ',current_balance:'موجودہ بقایا:',paying:'ادائیگی:',remaining:'باقی:',daily:'روزانہ',monthly:'ماہانہ',outstanding_r:'باقیات',blacklist_r:'بلیک لسٹ',app_settings:'ایپ ترتیبات',language:'زبان',default_due_days:'پہلے سے طے شدہ مقررہ دن',currency:'کرنسی',shop_timings:'🕐 دکان کے اوقات',shop_info:'🏪 دکان کی معلومات',audit_log:'📋 آڈٹ لاگ',backup_restore:'💾 بیک اپ اور بحالی',export:'📥 ایکسپورٹ',import:'📤 امپورٹ',import_warning:'⚠️ درآمد سے تمام موجودہ ڈیٹا تبدیل ہو جائے گا۔',data_stats:'📊 ڈیٹا شماریات',name:'نام',father:'والد',mohalla:'محلہ',phone:'فون',whatsapp_num:'واٹس ایپ',tag:'ٹیگ',credit_limit:'کریڈٹ حد',blacklist_reason:'بلیک لسٹ وجہ',save_customer:'گاہک محفوظ کریں',edit_customer:'گاہک ترمیم',delete:'حذف',confirm_delete:'کیا آپ کو یقین ہے؟',view_khata:'کھاتا دیکھیں',add_entry:'اندراج',total_udhaar:'کل ادھار',total_paid:'کل ادا شدہ',outstanding_balance:'باقی رقم'
+}
+};
+
+let currentLang = localStorage.getItem('hvs_lang') || 'en';
+let currentFilter = 'all';
+let searchFilterType = 'all';
+let currentReportTab = 'daily';
+let undoTimer = null;
+let lastAction = null;
+
+function ls(key, val) {
+if (val === undefined) { try { return JSON.parse(localStorage.getItem(key)); } catch(e) { return null; } }
+localStorage.setItem(key, JSON.stringify(val));
+}
+
+function getCustomers() { return ls('hvs_customers') || []; }
+function setCustomers(c) { ls('hvs_customers', c); }
+function getTransactions() { return ls('hvs_transactions') || []; }
+function setTransactions(t) { ls('hvs_transactions', t); }
+function getAuditLog() { return ls('hvs_audit_log') || []; }
+function addAudit(action, detail) {
+const log = getAuditLog();
+log.unshift({ time: new Date().toISOString(), action, detail });
+if (log.length > 200) log.length = 200;
+ls('hvs_audit_log', log);
+}
+function getReceiptCounter() { return ls('hvs_receipt_counter') || 1; }
+function setReceiptCounter(n) { ls('hvs_receipt_counter', n); }
+function getPaymentCounter() { return ls('hvs_payment_counter') || 1; }
+function setPaymentCounter(n) { ls('hvs_payment_counter', n); }
+function getItemSuggestions() { return ls('hvs_item_suggestions') || []; }
+function addItemSuggestion(name) {
+if (!name) return;
+const s = getItemSuggestions();
+if (!s.includes(name)) { s.push(name); ls('hvs_item_suggestions', s); }
+}
+function getSetting(key, def) { const s = ls('hvs_settings') || {}; return s[key] !== undefined ? s[key] : def; }
+function saveSetting(key, val) { const s = ls('hvs_settings') || {}; s[key] = val; ls('hvs_settings', s); }
+
+function genId() { return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5); }
+function today() { return new Date().toISOString().split('T')[0]; }
+function now() { const d = new Date(); return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0'); }
+function formatRs(n) { return (getSetting('currency','Rs.')) + ' ' + Number(n||0).toLocaleString(); }
+function formatDate(d) { if (!d) return '-'; try { return new Date(d).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'}); } catch(e) { return d; } }
+
+function getCustomerStatus(cust) {
+if (cust.outstandingBalance <= 0) return 'clear';
+const txns = getTransactions().filter(t => t.customerId === cust.id && t.type === 'udhaar' && t.dueDate);
+const latestDue = txns.reduce((latest, t) => {
+if (!latest || t.dueDate > latest) return t.dueDate;
+return latest;
+}, null);
+if (latestDue && latestDue < today()) return 'overdue';
+return 'active';
+}
+
+function getDaysOverdue(cust) {
+const txns = getTransactions().filter(t => t.customerId === cust.id && t.type === 'udhaar' && t.dueDate);
+const latestDue = txns.reduce((latest, t) => {
+if (!latest || t.dueDate > latest) return t.dueDate;
+return latest;
+}, null);
+if (!latestDue || latestDue >= today()) return 0;
+const diff = Math.floor((new Date() - new Date(latestDue)) / 86400000);
+return diff;
+}
+
+function avatarColor(name) {
+const colors = ['#6c63ff','#f093fb','#00d4aa','#ffa500','#ff4757','#0984e3','#e84393','#fdcb6e'];
+let hash = 0;
+for (let i = 0; i < (name||'').length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+return colors[Math.abs(hash) % colors.length];
+}
+
+// ===================== INIT =====================
+function initSampleData() {
+if (ls('hvs_initialized')) return;
+const customers = [
+{ id:'cust_001', fullName:'Ali Ahmad', fatherName:'Muhammad Ahmad', mohalla:'Chattal', mobile:'03001234567', whatsapp:'03001234567', tags:['Farmer'], creditLimit:5000, notes:'', photo:null, isBlacklisted:false, blacklistReason:'', blacklistDate:null, dateAdded:'2026-05-15', outstandingBalance:1050 },
+{ id:'cust_002', fullName:'Tariq Mehmood', fatherName:'Mehmood Khan', mohalla:'Mohallah Qureshi', mobile:'03011234567', whatsapp:'03011234567', tags:['Teacher'], creditLimit:10000, notes:'Govt school teacher', photo:null, isBlacklisted:false, blacklistReason:'', blacklistDate:null, dateAdded:'2026-04-10', outstandingBalance:0 },
+{ id:'cust_003', fullName:'Khalid Hussain', fatherName:'Hussain Ali', mohalla:'Near Masjid', mobile:'03021234567', whatsapp:'03021234567', tags:['Shopkeeper'], creditLimit:15000, notes:'', photo:null, isBlacklisted:false, blacklistReason:'', blacklistDate:null, dateAdded:'2026-06-01', outstandingBalance:3200 }
+];
+const transactions = [
+{ id:'txn_001', receiptNo:'HVS-001', customerId:'cust_001', type:'udhaar', date:'2026-06-01', time:'10:30', items:[{name:'Pen',category:'Stationery',qty:2,unit:'pieces',price:20,total:40},{name:'Notebook',category:'Stationery',qty:1,unit:'pieces',price:150,total:150}], subtotal:190, discount:0, total:190, previousBalance:0, newBalance:190, dueDate:'2026-06-15', notes:'School supplies', paymentMethod:'credit' },
+{ id:'txn_002', receiptNo:'HVS-002', customerId:'cust_001', type:'udhaar', date:'2026-06-20', time:'15:00', items:[{name:'Bulb LED',category:'Electrical',qty:2,unit:'pieces',price:250,total:500},{name:'Wire 10m',category:'Electrical',qty:1,unit:'meters',price:360,total:360}], subtotal:860, discount:0, total:860, previousBalance:190, newBalance:1050, dueDate:'2026-06-25', notes:'', paymentMethod:'credit' },
+{ id:'txn_003', receiptNo:'HVS-003', customerId:'cust_002', type:'udhaar', date:'2026-05-01', time:'09:00', items:[{name:'Paint Brush',category:'Hardware',qty:3,unit:'pieces',price:80,total:240},{name:'Tape',category:'Hardware',qty:2,unit:'pieces',price:30,total:60}], subtotal:300, discount:0, total:300, previousBalance:0, newBalance:300, dueDate:'2026-05-30', notes:'', paymentMethod:'credit' },
+{ id:'pay_001', receiptNo:'PAY-001', customerId:'cust_002', type:'payment', date:'2026-05-28', time:'11:00', amount:300, paymentMethod:'Cash', referenceId:'', previousBalance:300, newBalance:0, notes:'Full payment' },
+{ id:'txn_004', receiptNo:'HVS-004', customerId:'cust_003', type:'udhaar', date:'2026-06-10', time:'14:00', items:[{name:'Switch Board',category:'Electrical',qty:2,unit:'pieces',price:400,total:800},{name:'Socket',category:'Electrical',qty:4,unit:'pieces',price:150,total:600},{name:'PVC Pipe',category:'Plumbing',qty:3,unit:'pieces',price:200,total:600},{name:'Elbow Joint',category:'Plumbing',qty:6,unit:'pieces',price:50,total:300},{name:'Tape Roll',category:'Hardware',qty:2,unit:'pieces',price:50,total:100}], subtotal:2400, discount:200, total:2200, previousBalance:0, newBalance:2200, dueDate:'2026-07-31', notes:'Construction material', paymentMethod:'credit' },
+{ id:'txn_005', receiptNo:'HVS-005', customerId:'cust_003', type:'udhaar', date:'2026-06-25', time:'16:30', items:[{name:'Cement Nails 1kg',category:'Hardware',qty:2,unit:'kg',price:250,total:500},{name:'Sand Paper',category:'Hardware',qty:5,unit:'pieces',price:100,total:500}], subtotal:1000, discount:0, total:1000, previousBalance:2200, newBalance:3200, dueDate:'2026-07-31', notes:'', paymentMethod:'credit' }
+];
+setCustomers(customers);
+setTransactions(transactions);
+setReceiptCounter(6);
+setPaymentCounter(2);
+ls('hvs_item_suggestions', ['Pen','Notebook','Bulb LED','Wire','Paint Brush','Tape','Switch Board','Socket','PVC Pipe','Elbow Joint','Tape Roll','Cement Nails','Sand Paper','Glue','Scissors','Register','Marker']);
+ls('hvs_initialized', true);
+addAudit('INIT', 'Sample data loaded');
+}
+
+// ===================== NAVIGATION =====================
+function navigateTo(page) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById('page-' + page).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+closeSidebar();
+if (page === 'dashboard') refreshDashboard();
+if (page === 'customers') renderCustomers();
+if (page === 'newentry') initEntryForm();
+if (page === 'payment') initPaymentForm();
+if (page === 'search') { document.getElementById('searchInput').value = ''; document.getElementById('searchResults').innerHTML = ''; }
+if (page === 'reports') renderReport();
+if (page === 'settings') renderSettings();
+if (page === 'backup') renderBackupStats();
+window.scrollTo(0, 0);
+}
+
+function toggleSidebar() {
+document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+document.getElementById('sidebar').classList.remove('open');
+document.getElementById('sidebarOverlay').classList.remove('show');
+}
+
+// ===================== LANGUAGE =====================
+function toggleLanguage() {
+currentLang = currentLang === 'en' ? 'ur' : 'en';
+localStorage.setItem('hvs_lang', currentLang);
+applyLanguage();
+}
+
+function applyLanguage() {
+const isUr = currentLang === 'ur';
+document.body.classList.toggle('rtl', isUr);
+document.documentElement.lang = isUr ? 'ur' : 'en';
+document.documentElement.dir = isUr ? 'rtl' : 'ltr';
+document.querySelectorAll('[data-i18n]').forEach(el => {
+const key = el.dataset.i18n;
+if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+});
+const langLabel = isUr ? 'English' : 'اردو';
+document.querySelectorAll('#langBtnDesktop,#langBtnMobile').forEach(b => b.textContent = langLabel);
+}
+
+// ===================== CLOCK =====================
+function updateClock() {
+const d = new Date();
+const str = d.toLocaleDateString('en-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + ' — ' + d.toLocaleTimeString('en-PK');
+document.querySelectorAll('.live-clock').forEach(el => el.textContent = str);
+}
+
+// ===================== TOAST =====================
+function showToast(msg, type='success', duration=4000, undoCallback=null) {
+const c = document.getElementById('toastContainer');
+const t = document.createElement('div');
+t.className = 'toast toast-' + type;
+let html = '<span>' + msg + '</span>';
+if (undoCallback) {
+html += ' <button onclick="this.parentElement.undoFn()" style="background:rgba(255,255,255,0.3);border:none;color:#fff;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit;">UNDO <span class="undo-timer">10</span>s</button>';
+}
+t.innerHTML = html;
+if (undoCallback) {
+t.undoFn = () => { undoCallback(); t.remove(); };
+let sec = 10;
+const iv = setInterval(() => {
+sec--;
+const sp = t.querySelector('.undo-timer');
+if (sp) sp.textContent = sec;
+if (sec <= 0) { clearInterval(iv); }
+}, 1000);
+}
+c.appendChild(t);
+setTimeout(() => { t.style.animation = 'slideOut .3s ease forwards'; setTimeout(() => t.remove(), 300); }, duration);
+}
+
+// ===================== MODAL =====================
+function showModal(html) {
+document.getElementById('modalContent').innerHTML = html;
+document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// ===================== CONFETTI =====================
+function showConfetti() {
+const c = document.getElementById('confettiContainer');
+c.innerHTML = '';
+const colors = ['#6c63ff','#f093fb','#00d4aa','#ffa500','#ff4757','#fdcb6e','#74b9ff'];
+for (let i = 0; i < 80; i++) {
+const p = document.createElement('div');
+p.className = 'confetti';
+p.style.left = Math.random()*100+'%';
+p.style.background = colors[Math.floor(Math.random()*colors.length)];
+p.style.animationDelay = Math.random()*2+'s';
+p.style.animationDuration = (2+Math.random()*2)+'s';
+p.style.width = (6+Math.random()*8)+'px';
+p.style.height = (6+Math.random()*8)+'px';
+c.appendChild(p);
+}
+setTimeout(() => c.innerHTML = '', 4000);
+}
+
+// ===================== DASHBOARD =====================
+function refreshDashboard() {
+const custs = getCustomers();
+const txns = getTransactions();
+const td = today();
+const todayTxns = txns.filter(t => t.date === td);
+const todayUdhaar = todayTxns.filter(t => t.type === 'udhaar').reduce((s,t) => s + (t.total||0), 0);
+const todayPay = todayTxns.filter(t => t.type === 'payment').reduce((s,t) => s + (t.amount||0), 0);
+const todayNew = custs.filter(c => c.dateAdded === td).length;
+
+document.getElementById('todayUdhaar').textContent = formatRs(todayUdhaar);
+document.getElementById('todayPayments').textContent = formatRs(todayPay);
+document.getElementById('todayNewCust').textContent = todayNew;
+document.getElementById('todayTxns').textContent = todayTxns.length;
+
+document.getElementById('totalCustomers').textContent = custs.length;
+const totalOut = custs.reduce((s,c) => s + (c.outstandingBalance||0), 0);
+document.getElementById('totalOutstanding').textContent = formatRs(totalOut);
+
+const thisMonth = td.substring(0,7);
+const paidMonth = txns.filter(t => t.type === 'payment' && t.date && t.date.startsWith(thisMonth)).reduce((s,t) => s + (t.amount||0), 0);
+document.getElementById('paidThisMonth').textContent = formatRs(paidMonth);
+document.getElementById('zeroBalCust').textContent = custs.filter(c => c.outstandingBalance <= 0).length;
+document.getElementById('blacklistedCust').textContent = custs.filter(c => c.isBlacklisted).length;
+document.getElementById('overdueCust').textContent = custs.filter(c => getCustomerStatus(c) === 'overdue').length;
+
+// Top 5 with quick reminder
+const top5 = [...custs].filter(c=>c.outstandingBalance>0).sort((a,b)=>b.outstandingBalance-a.outstandingBalance).slice(0,5);
+document.getElementById('topBalances').innerHTML = top5.length ? top5.map(c => {
+const hasPhone = c.whatsapp || c.mobile;
+return `<div class="flex justify-between items-center" style="padding:8px 0;border-bottom:1px solid var(--card-border);">
+<div style="flex:1;min-width:0;">
+<span class="text-sm truncate font-bold" style="display:block;">${c.fullName}</span>
+<span class="text-sm ${getCustomerStatus(c)==='overdue'?'text-danger':'text-warning'}" style="font-weight:600;">${formatRs(c.outstandingBalance)}</span>
+</div>
+${hasPhone ? `<button class="btn btn-reminder btn-sm" onclick="sendQuickReminder('${c.id}')" style="padding:2px 6px;font-size:9px;" title="Quick Remind">📱</button>` : ''}
+</div>`;
+}).join('') : '<p class="text-sm text-secondary-c">No outstanding balances</p>';
+
+// Recent txns
+const recent = [...txns].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);
+document.getElementById('recentTxns').innerHTML = recent.length ? recent.map(t => {
+const cust = custs.find(c=>c.id===t.customerId);
+const name = cust ? cust.fullName : 'Unknown';
+const isU = t.type === 'udhaar';
+return `<div class="flex justify-between items-center" style="padding:8px 0;border-bottom:1px solid var(--card-border);">
+<div><span class="text-sm font-bold">${name}</span><br><span class="text-sm text-secondary-c">${formatDate(t.date)} ${t.time||''} • ${t.receiptNo}</span></div>
+<span class="font-bold ${isU?'text-danger':'text-success'}">${isU?'+':'-'}${formatRs(isU?t.total:t.amount)}</span>
+</div>`;
+}).join('') : '<p class="text-sm text-secondary-c">No transactions yet</p>';
+
+// Overdue
+const overdue = custs.filter(c => getCustomerStatus(c) === 'overdue');
+const overdueDiv = document.getElementById('overdueAlerts');
+const overdueListDiv = document.getElementById('overdueList');
+if (overdue.length === 0) {
+overdueDiv.classList.add('hidden');
+} else {
+overdueDiv.classList.remove('hidden');
+overdueListDiv.innerHTML = overdue.map(c => {
+const days = getDaysOverdue(c);
+const hasPhone = c.whatsapp || c.mobile;
+return `<div style="padding:10px;border-radius:12px;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+<div><span class="font-bold">${c.fullName}</span><br><span class="text-sm text-danger">${days} days overdue • ${formatRs(c.outstandingBalance)}</span></div>
+<div class="flex gap-2">
+${hasPhone ? `<button class="btn btn-reminder btn-sm" onclick="openReminderModal('${c.id}')">🔔 Remind</button>` : ''}
+<button class="btn btn-outline btn-sm" onclick="openKhata('${c.id}')">View</button>
+</div>
+</div>`;
+}).join('');
+}
+
+// Bar chart
+drawBarChart();
+}
+
+function drawBarChart() {
+const canvas = document.getElementById('barChart');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+const w = canvas.width = canvas.offsetWidth;
+const h = canvas.height = 200;
+ctx.clearRect(0,0,w,h);
+
+const txns = getTransactions();
+const days = [];
+for (let i = 6; i >= 0; i--) {
+const d = new Date(); d.setDate(d.getDate() - i);
+days.push(d.toISOString().split('T')[0]);
+}
+const uData = days.map(d => txns.filter(t=>t.date===d&&t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0));
+const pData = days.map(d => txns.filter(t=>t.date===d&&t.type==='payment').reduce((s,t)=>s+(t.amount||0),0));
+const maxVal = Math.max(...uData,...pData,100);
+const barW = (w - 60) / 7;
+
+ctx.fillStyle = 'rgba(255,255,255,0.05)';
+ctx.fillRect(0,0,w,h);
+
+days.forEach((d,i) => {
+const x = 30 + i * barW;
+const uH = (uData[i] / maxVal) * (h - 50);
+const pH = (pData[i] / maxVal) * (h - 50);
+
+ctx.fillStyle = 'rgba(255,71,87,0.7)';
+ctx.fillRect(x + 4, h - 30 - uH, barW/2 - 6, uH);
+
+ctx.fillStyle = 'rgba(0,212,170,0.7)';
+ctx.fillRect(x + barW/2 + 2, h - 30 - pH, barW/2 - 6, pH);
+
+ctx.fillStyle = 'rgba(255,255,255,0.5)';
+ctx.font = '9px Poppins';
+ctx.textAlign = 'center';
+ctx.fillText(d.slice(5), x + barW/2, h - 10);
+});
+
+ctx.fillStyle = 'rgba(255,71,87,0.8)';
+ctx.fillRect(10,8,10,10);
+ctx.fillStyle = '#fff';
+ctx.font = '10px Poppins';
+ctx.textAlign = 'left';
+ctx.fillText('Udhaar',24,17);
+ctx.fillStyle = 'rgba(0,212,170,0.8)';
+ctx.fillRect(80,8,10,10);
+ctx.fillStyle = '#fff';
+ctx.fillText('Payment',94,17);
+}
+
+// ===================== CUSTOMERS =====================
+function renderCustomers() {
+let custs = getCustomers();
+const sort = document.getElementById('customerSort')?.value || 'name';
+if (sort === 'name') custs.sort((a,b) => a.fullName.localeCompare(b.fullName));
+if (sort === 'balance') custs.sort((a,b) => b.outstandingBalance - a.outstandingBalance);
+if (sort === 'date') custs.sort((a,b) => (b.dateAdded||'').localeCompare(a.dateAdded||''));
+
+if (currentFilter === 'active') custs = custs.filter(c => c.outstandingBalance > 0 && !c.isBlacklisted);
+if (currentFilter === 'zero') custs = custs.filter(c => c.outstandingBalance <= 0);
+if (currentFilter === 'overdue') custs = custs.filter(c => getCustomerStatus(c) === 'overdue');
+if (currentFilter === 'blacklisted') custs = custs.filter(c => c.isBlacklisted);
+
+document.getElementById('customersList').innerHTML = custs.length ? custs.map(c => renderCustomerCard(c)).join('') : '<p class="text-center text-secondary-c" style="padding:40px;">No customers found</p>';
+}
+
+function renderCustomerCard(c) {
+const status = getCustomerStatus(c);
+const statusClass = 'status-' + status;
+const color = avatarColor(c.fullName);
+const initial = (c.fullName||'?')[0].toUpperCase();
+const days = getDaysOverdue(c);
+let badge = '';
+if (status === 'clear') badge = '<span class="status-badge badge-clear">✅ Cleared</span>';
+else if (status === 'overdue') badge = `<span class="status-badge badge-overdue">⚠️ ${days}d overdue</span>`;
+else badge = '<span class="status-badge badge-active">⏳ Active</span>';
+const blBadge = c.isBlacklisted ? '<span class="badge-blacklist">🚫 BLACKLISTED</span> ' : '';
+const balColor = status === 'clear' ? 'text-success' : (status === 'overdue' ? 'text-danger' : 'text-warning');
+
+const avatarHTML = c.photo 
+? `<img src="${c.photo}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;">`
+: `<div class="customer-avatar" style="background:${color};color:#fff;">${initial}</div>`;
+
+// Add reminder button for customers with outstanding balance
+const reminderBtn = (c.outstandingBalance > 0 && (c.whatsapp || c.mobile)) 
+? `<button class="btn btn-reminder btn-sm" onclick="event.stopPropagation();openReminderModal('${c.id}')" title="Send Reminder" style="margin-top:6px;padding:4px 8px;font-size:10px;">
+    📱 Remind
+   </button>` 
+: '';
+
+return `<div class="customer-card ${statusClass}" onclick="openKhata('${c.id}')">
+${avatarHTML}
+<div class="customer-info">
+<h3>${blBadge}${c.fullName}</h3>
+<p>${c.fatherName ? 'S/O '+c.fatherName : ''} ${c.mohalla ? '• '+c.mohalla : ''}</p>
+<p>${(c.tags||[]).map(t=>'<span style="font-size:10px;background:rgba(108,99,255,0.2);padding:1px 6px;border-radius:8px;margin-right:4px;">'+t+'</span>').join('')}</p>
+</div>
+<div class="customer-balance">
+<div class="amount ${balColor}">${formatRs(c.outstandingBalance)}</div>
+${badge}
+${reminderBtn}
+</div>
+</div>`;
+}
+
+function filterCustomers(filter, el) {
+currentFilter = filter;
+document.querySelectorAll('#page-customers .chip').forEach(c => c.classList.remove('active'));
+if (el) el.classList.add('active');
+renderCustomers();
+}
+
+// ===================== ADD/EDIT CUSTOMER =====================
+function openAddCustomer(editId) {
+const c = editId ? getCustomers().find(x=>x.id===editId) : null;
+const title = c ? (currentLang==='ur'?'گاہک ترمیم':'Edit Customer') : (currentLang==='ur'?'گاہک شامل کریں':'Add Customer');
+showModal(`<h2>${title}</h2>
+<div class="form-group"><label>Full Name *</label><input type="text" class="form-control" id="custName" value="${c?c.fullName:''}"></div>
+<div class="form-group"><label>Father's Name</label><input type="text" class="form-control" id="custFather" value="${c?c.fatherName||'':''}"></div>
+<div class="form-group"><label>Mohalla/Village</label><input type="text" class="form-control" id="custMohalla" value="${c?c.mohalla||'':''}"></div>
+<div class="grid-2">
+<div class="form-group"><label>🇵🇰 Mobile</label><input type="tel" class="form-control" id="custMobile" value="${c?c.mobile||'':''}" placeholder="03XX-XXXXXXX"></div>
+<div class="form-group"><label>WhatsApp</label><input type="tel" class="form-control" id="custWhatsapp" value="${c?c.whatsapp||'':''}" placeholder="Same as mobile?"></div>
+</div>
+<div class="form-group"><label>Tag</label>
+<select class="form-control" id="custTag">
+<option value="">Select</option>
+<option value="Farmer" ${c&&c.tags?.includes('Farmer')?'selected':''}>🌾 Farmer</option>
+<option value="Teacher" ${c&&c.tags?.includes('Teacher')?'selected':''}>📚 Teacher</option>
+<option value="Shopkeeper" ${c&&c.tags?.includes('Shopkeeper')?'selected':''}>🏪 Shopkeeper</option>
+<option value="Electrician" ${c&&c.tags?.includes('Electrician')?'selected':''}>⚡ Electrician</option>
+<option value="Tailor" ${c&&c.tags?.includes('Tailor')?'selected':''}>🧵 Tailor</option>
+<option value="Mason" ${c&&c.tags?.includes('Mason')?'selected':''}>🏗️ Mason</option>
+<option value="Student" ${c&&c.tags?.includes('Student')?'selected':''}>🎓 Student</option>
+<option value="Other" ${c&&c.tags?.includes('Other')?'selected':''}>👨 Other</option>
+</select></div>
+<div class="form-group"><label>Credit Limit (Rs.)</label><input type="number" class="form-control" id="custLimit" value="${c?c.creditLimit||'':''}"></div>
+<div class="form-group"><label>Notes</label><textarea class="form-control" id="custNotes" rows="2">${c?c.notes||'':''}</textarea></div>
+${c?`<div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+<div class="toggle-switch ${c.isBlacklisted?'active':''}" id="custBlacklistToggle" onclick="this.classList.toggle('active')"></div>
+Blacklisted</label>
+<input type="text" class="form-control mt-2" id="custBlacklistReason" placeholder="Reason..." value="${c.blacklistReason||''}">
+</div>`:''}
+<div class="modal-actions">
+<button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+<button class="btn btn-primary" onclick="saveCustomer('${editId||''}')">${c?'Update':'Save'}</button>
+</div>`);
+}
+
+function saveCustomer(editId) {
+const name = document.getElementById('custName').value.trim();
+if (!name) { showToast('Please enter customer name', 'error'); return; }
+const custs = getCustomers();
+const tag = document.getElementById('custTag').value;
+if (editId) {
+const idx = custs.findIndex(c=>c.id===editId);
+if (idx === -1) return;
+custs[idx].fullName = name;
+custs[idx].fatherName = document.getElementById('custFather').value.trim();
+custs[idx].mohalla = document.getElementById('custMohalla').value.trim();
+custs[idx].mobile = document.getElementById('custMobile').value.trim();
+custs[idx].whatsapp = document.getElementById('custWhatsapp').value.trim() || document.getElementById('custMobile').value.trim();
+custs[idx].tags = tag ? [tag] : [];
+custs[idx].creditLimit = parseInt(document.getElementById('custLimit').value) || 0;
+custs[idx].notes = document.getElementById('custNotes').value.trim();
+const blToggle = document.getElementById('custBlacklistToggle');
+if (blToggle) {
+custs[idx].isBlacklisted = blToggle.classList.contains('active');
+custs[idx].blacklistReason = document.getElementById('custBlacklistReason').value.trim();
+if (custs[idx].isBlacklisted && !custs[idx].blacklistDate) custs[idx].blacklistDate = today();
+}
+addAudit('EDIT_CUSTOMER', name);
+showToast('Customer updated! ✅');
+} else {
+const newCust = {
+id: genId(), fullName: name, fatherName: document.getElementById('custFather').value.trim(),
+mohalla: document.getElementById('custMohalla').value.trim(), mobile: document.getElementById('custMobile').value.trim(),
+whatsapp: document.getElementById('custWhatsapp').value.trim() || document.getElementById('custMobile').value.trim(),
+tags: tag ? [tag] : [], creditLimit: parseInt(document.getElementById('custLimit').value) || 0,
+notes: document.getElementById('custNotes').value.trim(), photo: null, isBlacklisted: false, blacklistReason: '',
+blacklistDate: null, dateAdded: today(), outstandingBalance: 0
+};
+custs.push(newCust);
+addAudit('ADD_CUSTOMER', name);
+showToast('Customer added! 🎉');
+showConfetti();
+}
+setCustomers(custs);
+closeModal();
+renderCustomers();
+refreshDashboard();
+}
+
+// ===================== KHATA =====================
+function openKhata(custId) {
+const custs = getCustomers();
+const c = custs.find(x=>x.id===custId);
+if (!c) return;
+navigateTo('khata');
+
+const txns = getTransactions().filter(t=>t.customerId===custId).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const status = getCustomerStatus(c);
+const days = getDaysOverdue(c);
+const balColor = status==='clear'?'var(--success)':status==='overdue'?'var(--danger)':'var(--warning)';
+const totalUdhaar = txns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const totalPaid = txns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+const color = avatarColor(c.fullName);
+
+let html = `<button class="btn btn-outline btn-sm mb-4" onclick="navigateTo('customers')">← Back</button>
+<div class="glass-card mb-4">
+<div class="text-sm text-secondary-c mb-2">${SHOP.name}</div>
+<div class="flex items-center gap-3 mb-4">
+${c.photo ? `<img src="${c.photo}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;">` : `<div class="customer-avatar" style="background:${color};color:#fff;width:56px;height:56px;font-size:24px;">${c.fullName[0]}</div>`}
+<div>
+<h2>${c.fullName}</h2>
+<p class="text-sm text-secondary-c">${c.fatherName?'S/O '+c.fatherName:''} ${c.mohalla?'• '+c.mohalla:''}</p>
+<p class="text-sm">${(c.tags||[]).join(', ')}</p>
+</div>
+</div>
+<div class="flex gap-2 flex-wrap mb-4">
+${c.mobile?`<a href="tel:${c.mobile}" class="btn btn-outline btn-sm">📞 Call</a>`:''}
+${c.whatsapp?`<a href="https://wa.me/92${c.whatsapp.replace(/^0/,'')}" target="_blank" class="btn btn-success btn-sm">📱 WhatsApp</a>`:''}
+</div>
+<div style="text-align:center;padding:20px;border-radius:16px;background:rgba(255,255,255,0.04);border:2px solid ${balColor};">
+<div class="text-sm text-secondary-c mb-2">${currentLang==='ur'?'باقی رقم':'Outstanding Balance'}</div>
+<div style="font-size:36px;font-weight:800;color:${balColor};">${formatRs(c.outstandingBalance)}</div>
+${status==='overdue'?`<div class="text-danger text-sm mt-2">⚠️ OVERDUE — ${days} days past due</div>`:''}
+${status==='clear'?'<div class="text-success text-sm mt-2">✅ Account Cleared</div>':''}
+</div>
+</div>
+
+<div class="flex gap-2 flex-wrap mb-4">
+<button class="btn btn-danger btn-sm" onclick="navigateToEntryFor('${c.id}')">➕ Add Udhaar</button>
+<button class="btn btn-success btn-sm" onclick="navigateToPayFor('${c.id}')">💰 Payment</button>
+${c.outstandingBalance > 0 ? `<button class="btn btn-reminder btn-sm" onclick="openReminderModal('${c.id}')">🔔 Send Reminder</button>` : ''}
+<button class="btn btn-primary btn-sm" onclick="shareKhataWhatsApp('${c.id}')">📱 Share Khata</button>
+<button class="btn btn-outline btn-sm" onclick="exportKhataPDF('${c.id}')">📄 PDF Invoice</button>
+<button class="btn btn-outline btn-sm" onclick="openAddCustomer('${c.id}')">✏️ Edit</button>
+<button class="btn btn-outline btn-sm" onclick="takePhoto('${c.id}')">📷 Photo</button>
+<button class="btn btn-danger btn-sm" onclick="deleteCustomer('${c.id}')">🗑️ Delete</button>
+</div>
+
+<h3 class="mb-2">📋 Transaction History</h3>`;
+
+if (txns.length === 0) {
+html += '<p class="text-secondary-c text-center" style="padding:30px;">No transactions yet</p>';
+} else {
+txns.forEach(t => {
+if (t.type === 'udhaar') {
+html += `<div class="txn-card">
+<div class="txn-header udhaar"><span>🟥 UDHAAR | ${t.receiptNo}</span><span>${formatDate(t.date)} ${t.time||''}</span></div>
+<div class="txn-body">
+${(t.items||[]).map(it=>`<div class="item-row"><span>• ${it.name} (Qty: ${it.qty})</span><span>${formatRs(it.total)}</span></div>`).join('')}
+${t.discount?`<div class="item-row text-success"><span>Discount</span><span>-${formatRs(t.discount)}</span></div>`:''}
+<div class="total-row"><span>Total This Entry:</span><span class="text-danger">${formatRs(t.total)}</span></div>
+<div class="item-row"><span>Previous Balance:</span><span>${formatRs(t.previousBalance)}</span></div>
+<div class="item-row font-bold"><span>New Balance:</span><span>${formatRs(t.newBalance)}</span></div>
+${t.dueDate?`<div class="item-row"><span>📆 Due: ${formatDate(t.dueDate)}</span><span></span></div>`:''}
+${t.notes?`<div class="item-row"><span>📝 ${t.notes}</span><span></span></div>`:''}
+</div>
+<div class="txn-footer">
+<button class="btn btn-outline btn-sm" onclick="deleteTransaction('${t.id}','${c.id}')">🗑️</button>
+</div></div>`;
+} else {
+html += `<div class="txn-card">
+<div class="txn-header payment"><span>🟢 PAYMENT | ${t.receiptNo}</span><span>${formatDate(t.date)} ${t.time||''}</span></div>
+<div class="txn-body">
+<div class="item-row"><span>Amount Paid:</span><span class="text-success font-bold">${formatRs(t.amount)}</span></div>
+<div class="item-row"><span>Method:</span><span>${t.paymentMethod||'Cash'} ✓</span></div>
+${t.referenceId?`<div class="item-row"><span>Ref:</span><span>${t.referenceId}</span></div>`:''}
+<div class="total-row"><span>Previous Balance:</span><span>${formatRs(t.previousBalance)}</span></div>
+<div class="item-row font-bold"><span>After Payment:</span><span>${formatRs(t.newBalance)}</span></div>
+${t.notes?`<div class="item-row"><span>📝 ${t.notes}</span><span></span></div>`:''}
+</div>
+<div class="txn-footer">
+<button class="btn btn-outline btn-sm" onclick="deleteTransaction('${t.id}','${c.id}')">🗑️</button>
+</div></div>`;
+}
+});
+}
+
+html += `<div class="glass-card mt-4" style="border:2px solid var(--primary);">
+<h3 class="mb-2">📊 Account Summary</h3>
+<div class="flex justify-between mb-2"><span>Total Udhaar Ever:</span><span class="text-danger font-bold">${formatRs(totalUdhaar)}</span></div>
+<div class="flex justify-between mb-2"><span>Total Paid Ever:</span><span class="text-success font-bold">${formatRs(totalPaid)}</span></div>
+<div class="flex justify-between text-lg font-bold" style="border-top:1px solid var(--card-border);padding-top:8px;"><span>Outstanding:</span><span style="color:${balColor}">${formatRs(c.outstandingBalance)}</span></div>
+<div class="flex justify-between text-sm text-secondary-c mt-2"><span>Transactions: ${txns.length}</span><span>${txns.length?'First: '+formatDate(txns[0].date):''}</span></div>
+</div>`;
+
+document.getElementById('khataContent').innerHTML = html;
+}
+
+function navigateToEntryFor(custId) {
+navigateTo('newentry');
+setTimeout(() => { document.getElementById('entryCustomer').value = custId; onEntryCustomerSelect(); }, 100);
+}
+function navigateToPayFor(custId) {
+navigateTo('payment');
+setTimeout(() => { document.getElementById('payCustomer').value = custId; onPayCustomerSelect(); }, 100);
+}
+
+function deleteCustomer(custId) {
+const custs = getCustomers();
+const c = custs.find(x=>x.id===custId);
+if (!c) return;
+const txns = getTransactions().filter(t=>t.customerId===custId);
+showModal(`<h2>⚠️ Delete Customer?</h2>
+<p>Are you sure you want to delete <strong>${c.fullName}</strong>?</p>
+<p class="text-danger text-sm mt-2">This will also delete ${txns.length} transaction(s). This cannot be undone.</p>
+<div class="modal-actions">
+<button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+<button class="btn btn-danger" onclick="confirmDeleteCustomer('${custId}')">Delete</button>
+</div>`);
+}
+
+function confirmDeleteCustomer(custId) {
+const custs = getCustomers().filter(c=>c.id!==custId);
+const txns = getTransactions().filter(t=>t.customerId!==custId);
+setCustomers(custs);
+setTransactions(txns);
+addAudit('DELETE_CUSTOMER', custId);
+closeModal();
+showToast('Customer deleted', 'info');
+navigateTo('customers');
+}
+
+function deleteTransaction(txnId, custId) {
+showModal(`<h2>⚠️ Delete Transaction?</h2>
+<p>This will recalculate all balances. Continue?</p>
+<div class="modal-actions">
+<button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+<button class="btn btn-danger" onclick="confirmDeleteTxn('${txnId}','${custId}')">Delete</button>
+</div>`);
+}
+
+function confirmDeleteTxn(txnId, custId) {
+let txns = getTransactions();
+const deleted = txns.find(t=>t.id===txnId);
+txns = txns.filter(t=>t.id!==txnId);
+setTransactions(txns);
+recalcBalance(custId);
+addAudit('DELETE_TXN', `${deleted?.receiptNo} for ${custId}`);
+closeModal();
+showToast('Transaction deleted', 'info');
+openKhata(custId);
+}
+
+function recalcBalance(custId) {
+const txns = getTransactions().filter(t=>t.customerId===custId).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+let bal = 0;
+txns.forEach(t => {
+t.previousBalance = bal;
+if (t.type === 'udhaar') { bal += (t.total||0); }
+else { bal -= (t.amount||0); }
+t.newBalance = bal;
+});
+const allTxns = getTransactions();
+txns.forEach(ut => {
+const idx = allTxns.findIndex(t=>t.id===ut.id);
+if (idx !== -1) allTxns[idx] = ut;
+});
+setTransactions(allTxns);
+const custs = getCustomers();
+const ci = custs.findIndex(c=>c.id===custId);
+if (ci !== -1) { custs[ci].outstandingBalance = Math.max(0, bal); setCustomers(custs); }
+}
+
+// ===================== NEW ENTRY =====================
+function initEntryForm() {
+const custs = getCustomers();
+const sel = document.getElementById('entryCustomer');
+sel.innerHTML = '<option value="">-- Select --</option>' + custs.map(c => `<option value="${c.id}">${c.fullName} (${formatRs(c.outstandingBalance)})</option>`).join('');
+document.getElementById('entryDate').value = today();
+const defDue = parseInt(getSetting('defaultDueDays', 30));
+const dd = new Date(); dd.setDate(dd.getDate() + defDue);
+document.getElementById('entryDueDate').value = dd.toISOString().split('T')[0];
+const rc = getReceiptCounter();
+document.getElementById('entryReceipt').value = 'HVS-' + String(rc).padStart(3,'0');
+document.getElementById('entryCustomerInfo').classList.add('hidden');
+document.getElementById('entryDiscount').value = 0;
+document.getElementById('entryNotes').value = '';
+document.getElementById('itemsList').innerHTML = '';
+addItemRow();
+calcEntryTotal();
+}
+
+function onEntryCustomerSelect() {
+const custId = document.getElementById('entryCustomer').value;
+const info = document.getElementById('entryCustomerInfo');
+if (!custId) { info.classList.add('hidden'); calcEntryTotal(); return; }
+const c = getCustomers().find(x=>x.id===custId);
+if (!c) return;
+info.classList.remove('hidden');
+info.innerHTML = `<div class="flex justify-between items-center">
+<div><strong>${c.fullName}</strong><br><span class="text-sm text-secondary-c">${c.mohalla||''}</span></div>
+<div class="text-right"><div class="font-bold ${c.outstandingBalance>0?'text-warning':'text-success'}">${formatRs(c.outstandingBalance)}</div></div>
+</div>`;
+
+if (c.isBlacklisted) {
+const wo = document.getElementById('warningOverlay');
+wo.innerHTML = `<h1>⚠️</h1><h2>BLACKLISTED CUSTOMER</h2>
+<p><strong>${c.fullName}</strong><br>Reason: ${c.blacklistReason||'Not specified'}<br>Outstanding: ${formatRs(c.outstandingBalance)}</p>
+<div class="flex gap-2"><button class="btn btn-outline btn-lg" onclick="document.getElementById('warningOverlay').classList.remove('show');document.getElementById('entryCustomer').value='';onEntryCustomerSelect();">CANCEL</button>
+<button class="btn btn-danger btn-lg" onclick="document.getElementById('warningOverlay').classList.remove('show');">PROCEED ANYWAY</button></div>`;
+wo.classList.add('show');
+}
+calcEntryTotal();
+}
+
+let itemRowCount = 0;
+function addItemRow() {
+itemRowCount++;
+const div = document.createElement('div');
+div.className = 'item-entry';
+div.id = 'item-row-' + itemRowCount;
+const n = itemRowCount;
+div.innerHTML = `<div class="form-group" style="margin:0;position:relative;"><label class="text-sm">Item</label><input type="text" class="form-control" id="itemName${n}" placeholder="Item name" oninput="showItemSuggestions(this,${n})" onfocus="showItemSuggestions(this,${n})"><div class="suggestions" id="itemSug${n}"></div></div>
+<div class="form-group" style="margin:0;"><label class="text-sm">Qty</label><input type="number" class="form-control" id="itemQty${n}" value="1" min="1" oninput="calcItemTotal(${n})"></div>
+<div class="form-group" style="margin:0;"><label class="text-sm">Price</label><input type="number" class="form-control" id="itemPrice${n}" value="0" min="0" oninput="calcItemTotal(${n})"></div>
+<div class="form-group" style="margin:0;"><label class="text-sm">Total</label><input type="text" class="form-control" id="itemTotal${n}" readonly value="0" style="background:rgba(108,99,255,0.1);font-weight:600;"></div>
+<button class="remove-item" onclick="this.parentElement.remove();calcEntryTotal();" title="Remove">✕</button>`;
+document.getElementById('itemsList').appendChild(div);
+document.addEventListener('click', e => {
+document.querySelectorAll('.suggestions').forEach(s => { if (!s.contains(e.target)) s.classList.remove('show'); });
+});
+}
+
+function showItemSuggestions(input, n) {
+const val = input.value.toLowerCase();
+const sugs = getItemSuggestions().filter(s => s.toLowerCase().includes(val));
+const div = document.getElementById('itemSug' + n);
+if (sugs.length && val.length > 0) {
+div.innerHTML = sugs.slice(0,8).map(s => `<div class="suggestion-item" onclick="document.getElementById('itemName${n}').value='${s}';document.getElementById('itemSug${n}').classList.remove('show');">${s}</div>`).join('');
+div.classList.add('show');
+} else {
+div.classList.remove('show');
+}
+}
+
+function calcItemTotal(n) {
+const qty = parseFloat(document.getElementById('itemQty'+n)?.value) || 0;
+const price = parseFloat(document.getElementById('itemPrice'+n)?.value) || 0;
+const total = qty * price;
+const el = document.getElementById('itemTotal'+n);
+if (el) el.value = total;
+calcEntryTotal();
+}
+
+function calcEntryTotal() {
+let subtotal = 0;
+document.querySelectorAll('#itemsList .item-entry').forEach(row => {
+const totalInput = row.querySelector('[id^="itemTotal"]');
+if (totalInput) subtotal += parseFloat(totalInput.value) || 0;
+});
+const discount = parseFloat(document.getElementById('entryDiscount').value) || 0;
+const total = Math.max(0, subtotal - discount);
+document.getElementById('entrySubtotal').textContent = formatRs(subtotal);
+document.getElementById('entryTotal').textContent = formatRs(total);
+
+const custId = document.getElementById('entryCustomer').value;
+const cust = custId ? getCustomers().find(c=>c.id===custId) : null;
+const prevBal = cust ? cust.outstandingBalance : 0;
+document.getElementById('entryPrevBal').textContent = formatRs(prevBal);
+document.getElementById('entryNewBal').textContent = formatRs(prevBal + total);
+}
+
+function saveEntry(sendWhatsApp) {
+const custId = document.getElementById('entryCustomer').value;
+if (!custId) { showToast('Please select a customer', 'error'); return; }
+
+const items = [];
+let subtotal = 0;
+let valid = false;
+document.querySelectorAll('#itemsList .item-entry').forEach(row => {
+const nameInput = row.querySelector('[id^="itemName"]');
+const qtyInput = row.querySelector('[id^="itemQty"]');
+const priceInput = row.querySelector('[id^="itemPrice"]');
+const totalInput = row.querySelector('[id^="itemTotal"]');
+const name = nameInput?.value?.trim();
+const qty = parseFloat(qtyInput?.value) || 0;
+const price = parseFloat(priceInput?.value) || 0;
+const total = parseFloat(totalInput?.value) || 0;
+if (name && total > 0) {
+items.push({ name, category:'General', qty, unit:'pieces', price, total });
+subtotal += total;
+addItemSuggestion(name);
+valid = true;
+}
+});
+
+if (!valid) { showToast('Please add at least one item', 'error'); return; }
+
+const discount = parseFloat(document.getElementById('entryDiscount').value) || 0;
+const total = Math.max(0, subtotal - discount);
+const custs = getCustomers();
+const cust = custs.find(c=>c.id===custId);
+if (!cust) return;
+
+// Credit limit check
+if (cust.creditLimit && (cust.outstandingBalance + total) > cust.creditLimit) {
+if (!confirm(`⚠️ This entry will exceed credit limit of ${formatRs(cust.creditLimit)}!\nNew balance will be ${formatRs(cust.outstandingBalance + total)}.\nProceed?`)) return;
+}
+
+const rc = getReceiptCounter();
+const receiptNo = 'HVS-' + String(rc).padStart(3,'0');
+const txn = {
+id: genId(), receiptNo, customerId: custId, type: 'udhaar',
+date: document.getElementById('entryDate').value || today(),
+time: now(),
+items, subtotal, discount, total,
+previousBalance: cust.outstandingBalance,
+newBalance: cust.outstandingBalance + total,
+dueDate: document.getElementById('entryDueDate').value || '',
+notes: document.getElementById('entryNotes').value.trim(),
+paymentMethod: 'credit'
+};
+
+const txns = getTransactions();
+txns.push(txn);
+setTransactions(txns);
+setReceiptCounter(rc + 1);
+
+cust.outstandingBalance += total;
+setCustomers(custs);
+addAudit('ADD_UDHAAR', `${receiptNo} - ${cust.fullName} - ${formatRs(total)}`);
+
+showToast(`Entry saved! ${receiptNo}`, 'success', 10000, () => {
+// Undo
+const txns2 = getTransactions().filter(t=>t.id!==txn.id);
+setTransactions(txns2);
+cust.outstandingBalance -= total;
+setCustomers(custs);
+addAudit('UNDO_UDHAAR', receiptNo);
+showToast('Entry undone!', 'info');
+refreshDashboard();
+});
+
+if (sendWhatsApp) {
+sendUdhaarWhatsApp(cust, txn);
+}
+
+initEntryForm();
+refreshDashboard();
+}
+
+function sendUdhaarWhatsApp(cust, txn) {
+const itemsText = (txn.items||[]).map(it => `• ${it.name} (Qty: ${it.qty}) — ${formatRs(it.total)}`).join('\n');
+const msg = `*Assalam-o-Alaikum ${cust.fullName} Sahib,* 🙏
+
+Hope you are doing well!
+
+Your udhaar (credit) has been updated at:
+*🏪 ${SHOP.name}*
+_${SHOP.urdu}_
+📍 ${SHOP.address}
+
+━━━━━━━━━━━━━━━━━━━━━━
+📋 *PURCHASE DETAILS*
+━━━━━━━━━━━━━━━━━━━━━━
+📅 Date: ${formatDate(txn.date)}
+🕒 Time: ${txn.time}
+🧾 Receipt No: ${txn.receiptNo}
+
+*Items Purchased:*
+${itemsText}
+
+━━━━━━━━━━━━━━━━━━━━━━
+💰 *PAYMENT SUMMARY*
+━━━━━━━━━━━━━━━━━━━━━━
+Subtotal:          ${formatRs(txn.subtotal)}
+Discount:          ${formatRs(txn.discount)}
+*Today's Total:    ${formatRs(txn.total)}*
+Previous Balance:  ${formatRs(txn.previousBalance)}
+━━━━━━━━━━━━━━━━━━━━━━
+⚠️ *Outstanding Balance: ${formatRs(txn.newBalance)}*
+━━━━━━━━━━━━━━━━━━━━━━
+${txn.dueDate?`📆 Due Date: ${formatDate(txn.dueDate)}`:''}
+
+Kindly pay at your earliest convenience.
+JazakAllah Khair! 🤲
+
+━━━━━━━━━━━━━━━━━━━━━━
+💳 *PAYMENT OPTIONS*
+━━━━━━━━━━━━━━━━━━━━━━
+💚 EasyPaisa: *${SHOP.easypaisa}*
+💛 JazzCash:  *${SHOP.jazzcash}*
+🏪 Or visit us at the shop
+
+━━━━━━━━━━━━━━━━━━━━━━
+📱 *${SHOP.name}*
+☎️ ${SHOP.phone}
+📍 Chattal, Chakwal
+_${SHOP.tagline}_
+━━━━━━━━━━━━━━━━━━━━━━
+
+Thank you for your trust! 💙
+_Please keep this message as your receipt._`;
+
+const phone = (cust.whatsapp || cust.mobile || '').replace(/^0/, '92');
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ===================== PAYMENT =====================
+function initPaymentForm() {
+const custs = getCustomers();
+const sel = document.getElementById('payCustomer');
+sel.innerHTML = '<option value="">-- Select --</option>' + custs.filter(c=>c.outstandingBalance>0).map(c => `<option value="${c.id}">${c.fullName} (${formatRs(c.outstandingBalance)})</option>`).join('');
+document.getElementById('payDate').value = today();
+const pc = getPaymentCounter();
+document.getElementById('payReceipt').value = 'PAY-' + String(pc).padStart(3,'0');
+document.getElementById('payAmount').value = '';
+document.getElementById('payRef').value = '';
+document.getElementById('payNotes').value = '';
+document.getElementById('payCustomerInfo').classList.add('hidden');
+document.getElementById('payCalc').classList.add('hidden');
+}
+
+function onPayCustomerSelect() {
+const custId = document.getElementById('payCustomer').value;
+const info = document.getElementById('payCustomerInfo');
+if (!custId) { info.classList.add('hidden'); return; }
+const c = getCustomers().find(x=>x.id===custId);
+if (!c) return;
+info.classList.remove('hidden');
+info.innerHTML = `<div class="flex justify-between items-center">
+<div><strong>${c.fullName}</strong></div>
+<div class="font-bold text-warning">${formatRs(c.outstandingBalance)}</div>
+</div>`;
+document.getElementById('payAmount').max = c.outstandingBalance;
+calcPayment();
+}
+
+function calcPayment() {
+const custId = document.getElementById('payCustomer').value;
+const cust = custId ? getCustomers().find(c=>c.id===custId) : null;
+if (!cust) return;
+const amount = parseFloat(document.getElementById('payAmount').value) || 0;
+const remaining = Math.max(0, cust.outstandingBalance - amount);
+const pct = cust.outstandingBalance > 0 ? Math.round((amount / cust.outstandingBalance) * 100) : 0;
+document.getElementById('payCalc').classList.remove('hidden');
+document.getElementById('payCurrentBal').textContent = formatRs(cust.outstandingBalance);
+document.getElementById('payPaying').textContent = formatRs(amount);
+document.getElementById('payRemaining').textContent = formatRs(remaining);
+document.getElementById('payPercent').textContent = `Paying ${pct}% of outstanding balance`;
+}
+
+function savePayment(sendWhatsApp) {
+const custId = document.getElementById('payCustomer').value;
+if (!custId) { showToast('Please select a customer', 'error'); return; }
+const amount = parseFloat(document.getElementById('payAmount').value) || 0;
+if (amount <= 0) { showToast('Please enter amount', 'error'); return; }
+
+const custs = getCustomers();
+const cust = custs.find(c=>c.id===custId);
+if (!cust) return;
+
+const pc = getPaymentCounter();
+const receiptNo = 'PAY-' + String(pc).padStart(3,'0');
+const txn = {
+id: genId(), receiptNo, customerId: custId, type: 'payment',
+date: document.getElementById('payDate').value || today(),
+time: now(), amount,
+paymentMethod: document.getElementById('payMethod').value,
+referenceId: document.getElementById('payRef').value.trim(),
+previousBalance: cust.outstandingBalance,
+newBalance: Math.max(0, cust.outstandingBalance - amount),
+notes: document.getElementById('payNotes').value.trim()
+};
+
+const txns = getTransactions();
+txns.push(txn);
+setTransactions(txns);
+setPaymentCounter(pc + 1);
+
+cust.outstandingBalance = Math.max(0, cust.outstandingBalance - amount);
+setCustomers(custs);
+addAudit('PAYMENT', `${receiptNo} - ${cust.fullName} - ${formatRs(amount)}`);
+
+if (cust.outstandingBalance <= 0) {
+showConfetti();
+showToast('🎉 Account Cleared! Balance is now Rs. 0', 'success');
+} else {
+showToast(`Payment saved! ${receiptNo}`, 'success', 10000, () => {
+const txns2 = getTransactions().filter(t=>t.id!==txn.id);
+setTransactions(txns2);
+cust.outstandingBalance += amount;
+setCustomers(custs);
+addAudit('UNDO_PAYMENT', receiptNo);
+showToast('Payment undone!', 'info');
+refreshDashboard();
+});
+}
+
+if (sendWhatsApp) {
+sendPaymentWhatsApp(cust, txn);
+}
+
+initPaymentForm();
+refreshDashboard();
+}
+
+function sendPaymentWhatsApp(cust, txn) {
+const cleared = txn.newBalance <= 0;
+const msg = `*Assalam-o-Alaikum ${cust.fullName} Sahib,* 🙏
+
+*Payment Received — ${SHOP.name}* ✅
+
+━━━━━━━━━━━━━━━━━━━━━━
+💰 *PAYMENT DETAILS*
+━━━━━━━━━━━━━━━━━━━━━━
+📅 Date: ${formatDate(txn.date)}
+🕒 Time: ${txn.time}
+🧾 Receipt No: ${txn.receiptNo}
+
+Amount Received:   ${formatRs(txn.amount)}
+Payment Method:    ${txn.paymentMethod}
+${txn.referenceId?`Reference ID:      ${txn.referenceId}`:''}
+
+Previous Balance:  ${formatRs(txn.previousBalance)}
+Amount Paid:       ${formatRs(txn.amount)}
+*Remaining Balance: ${formatRs(txn.newBalance)}*
+━━━━━━━━━━━━━━━━━━━━━━
+${cleared?'✅ *Account Fully Cleared! Shukria!* 🎉':'⚠️ Remaining: '+formatRs(txn.newBalance)+' — Please pay when convenient.'}
+
+JazakAllah Khair for the payment! 🤲
+
+━━━━━━━━━━━━━━━━━━━━━━
+🏪 *${SHOP.name}*
+☎️ ${SHOP.phone}
+📍 Chattal, Chakwal
+━━━━━━━━━━━━━━━━━━━━━━`;
+
+const phone = (cust.whatsapp || cust.mobile || '').replace(/^0/, '92');
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ===================== SEARCH =====================
+function performSearch() {
+const q = document.getElementById('searchInput').value.toLowerCase().trim();
+if (!q) { document.getElementById('searchResults').innerHTML = ''; return; }
+let custs = getCustomers();
+const txns = getTransactions();
+
+let results = custs.filter(c => {
+if (c.fullName.toLowerCase().includes(q)) return true;
+if (c.fatherName && c.fatherName.toLowerCase().includes(q)) return true;
+if (c.mohalla && c.mohalla.toLowerCase().includes(q)) return true;
+if (c.mobile && c.mobile.includes(q)) return true;
+if (c.whatsapp && c.whatsapp.includes(q)) return true;
+if ((c.tags||[]).some(t=>t.toLowerCase().includes(q))) return true;
+const custTxns = txns.filter(t=>t.customerId===c.id);
+if (custTxns.some(t=>t.receiptNo.toLowerCase().includes(q))) return true;
+if (custTxns.some(t=>(t.items||[]).some(it=>it.name.toLowerCase().includes(q)))) return true;
+return false;
+});
+
+if (searchFilterType === 'active') results = results.filter(c=>c.outstandingBalance>0&&!c.isBlacklisted);
+if (searchFilterType === 'overdue') results = results.filter(c=>getCustomerStatus(c)==='overdue');
+if (searchFilterType === 'zero') results = results.filter(c=>c.outstandingBalance<=0);
+if (searchFilterType === 'blacklisted') results = results.filter(c=>c.isBlacklisted);
+
+document.getElementById('searchResults').innerHTML = results.length ?
+results.map(c => renderCustomerCard(c)).join('') :
+'<p class="text-center text-secondary-c" style="padding:30px;">No results found</p>';
+}
+
+function searchFilter(type, el) {
+searchFilterType = type;
+document.querySelectorAll('#page-search .chip').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');
+performSearch();
+}
+
+// ===================== REPORTS =====================
+function switchReportTab(tab, el) {
+currentReportTab = tab;
+document.querySelectorAll('#page-reports .tab').forEach(t=>t.classList.remove('active'));
+if (el) el.classList.add('active');
+renderReport();
+}
+
+function renderReport() {
+const div = document.getElementById('reportContent');
+const custs = getCustomers();
+const txns = getTransactions();
+
+if (currentReportTab === 'daily') {
+const td = today();
+const dayTxns = txns.filter(t=>t.date===td);
+const udhaar = dayTxns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const payments = dayTxns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+
+div.innerHTML = `<div class="glass-card mb-4">
+<div class="form-group"><label>Select Date</label><input type="date" class="form-control" value="${td}" onchange="renderDailyReport(this.value)" id="reportDate"></div>
+<div class="stats-grid">
+<div class="stat-card stat-grad-2"><div class="stat-icon">📝</div><div class="stat-value">${formatRs(udhaar)}</div><div class="stat-label">Udhaar Added</div></div>
+<div class="stat-card stat-grad-3"><div class="stat-icon">💰</div><div class="stat-value">${formatRs(payments)}</div><div class="stat-label">Payments Received</div></div>
+<div class="stat-card stat-grad-${udhaar>payments?'2':'3'}"><div class="stat-icon">${udhaar>payments?'📈':'📉'}</div><div class="stat-value">${formatRs(Math.abs(udhaar-payments))}</div><div class="stat-label">Net ${udhaar>payments?'Udhaar':'Recovery'}</div></div>
+</div>
+<h3 class="mb-2 mt-4">Transactions</h3>
+${dayTxns.length ? dayTxns.map(t => {
+const c = custs.find(x=>x.id===t.customerId);
+const isU = t.type==='udhaar';
+return `<div class="flex justify-between items-center" style="padding:8px 0;border-bottom:1px solid var(--card-border);">
+<div><span class="font-bold">${c?c.fullName:'?'}</span> <span class="text-sm">${t.receiptNo}</span></div>
+<span class="${isU?'text-danger':'text-success'} font-bold">${isU?'+':'-'}${formatRs(isU?t.total:t.amount)}</span></div>`;
+}).join('') : '<p class="text-secondary-c text-sm">No transactions on this date</p>'}
+<div class="flex gap-2 mt-4"><button class="btn btn-outline btn-sm" onclick="printDailyReport()">🖨️ Print</button></div>
+</div>`;
+} else if (currentReportTab === 'monthly') {
+const month = today().substring(0,7);
+const monthTxns = txns.filter(t=>t.date&&t.date.startsWith(month));
+const udhaar = monthTxns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const payments = monthTxns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+div.innerHTML = `<div class="glass-card mb-4">
+<h3 class="mb-2">Monthly Report — ${month}</h3>
+<div class="stats-grid">
+<div class="stat-card stat-grad-2"><div class="stat-value">${formatRs(udhaar)}</div><div class="stat-label">Total Udhaar</div></div>
+<div class="stat-card stat-grad-3"><div class="stat-value">${formatRs(payments)}</div><div class="stat-label">Total Payments</div></div>
+</div>
+<p class="text-sm text-secondary-c mt-2">Transactions this month: ${monthTxns.length}</p>
+</div>`;
+} else if (currentReportTab === 'outstanding') {
+const outstanding = custs.filter(c=>c.outstandingBalance>0).sort((a,b)=>b.outstandingBalance-a.outstandingBalance);
+const totalOut = outstanding.reduce((s,c)=>s+c.outstandingBalance,0);
+div.innerHTML = `<div class="glass-card mb-4">
+<h3 class="mb-2">Outstanding Report</h3>
+<div class="stat-card stat-grad-2 mb-4"><div class="stat-value">${formatRs(totalOut)}</div><div class="stat-label">Total Outstanding from ${outstanding.length} customers</div></div>
+${outstanding.map(c => {
+const status = getCustomerStatus(c);
+return `<div class="flex justify-between items-center" style="padding:10px 0;border-bottom:1px solid var(--card-border);">
+<div><span class="font-bold">${c.fullName}</span><br><span class="text-sm text-secondary-c">${c.mohalla||''}</span></div>
+<span class="font-bold ${status==='overdue'?'text-danger':'text-warning'}">${formatRs(c.outstandingBalance)}</span></div>`;
+}).join('')}
+<div class="mt-4"><button class="btn btn-outline btn-sm" onclick="printReport('outstanding')">🖨️ Print</button></div>
+</div>`;
+} else if (currentReportTab === 'blacklist') {
+const bl = custs.filter(c=>c.isBlacklisted);
+div.innerHTML = `<div class="glass-card">
+<h3 class="mb-2">Blacklisted Customers (${bl.length})</h3>
+${bl.length ? bl.map(c => `<div style="padding:10px;border-radius:12px;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.2);margin-bottom:8px;">
+<div class="font-bold">${c.fullName} <span class="badge-blacklist">BLACKLISTED</span></div>
+<div class="text-sm text-secondary-c">Reason: ${c.blacklistReason||'Not specified'} • Balance: ${formatRs(c.outstandingBalance)}</div>
+</div>`).join('') : '<p class="text-secondary-c">No blacklisted customers</p>'}
+</div>`;
+}
+}
+
+function renderDailyReport(date) {
+const txns = getTransactions().filter(t=>t.date===date);
+currentReportTab = 'daily';
+renderReport();
+}
+
+function printDailyReport() { printReport('daily'); }
+
+function printReport(type) {
+const custs = getCustomers();
+const txns = getTransactions();
+let html = `<div class="print-header">
+<h1>${SHOP.name}</h1>
+<p>${SHOP.urdu}</p>
+<p>${SHOP.address}</p>
+<p>Phone: ${SHOP.phone} | Email: ${SHOP.email}</p>
+<p>Generated: ${new Date().toLocaleString()}</p></div>`;
+
+if (type === 'daily') {
+const date = document.getElementById('reportDate')?.value || today();
+const dayTxns = txns.filter(t=>t.date===date);
+const u = dayTxns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const p = dayTxns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+html += `<h2>Daily Report — ${formatDate(date)}</h2>
+<p>Total Udhaar: ${formatRs(u)} | Total Payments: ${formatRs(p)} | Net: ${formatRs(u-p)}</p>
+<table><tr><th>Receipt</th><th>Customer</th><th>Type</th><th>Amount</th></tr>
+${dayTxns.map(t=>{const c=custs.find(x=>x.id===t.customerId);return `<tr><td>${t.receiptNo}</td><td>${c?c.fullName:'?'}</td><td>${t.type}</td><td>${formatRs(t.type==='udhaar'?t.total:t.amount)}</td></tr>`;}).join('')}
+</table>`;
+} else if (type === 'outstanding') {
+const outstanding = custs.filter(c=>c.outstandingBalance>0).sort((a,b)=>b.outstandingBalance-a.outstandingBalance);
+html += `<h2>Outstanding Report</h2>
+<table><tr><th>Customer</th><th>Mohalla</th><th>Phone</th><th>Balance</th></tr>
+${outstanding.map(c=>`<tr><td>${c.fullName}</td><td>${c.mohalla||''}</td><td>${c.mobile||''}</td><td>${formatRs(c.outstandingBalance)}</td></tr>`).join('')}
+</table>
+<div class="balance-box">Total Outstanding: ${formatRs(outstanding.reduce((s,c)=>s+c.outstandingBalance,0))}</div>`;
+}
+html += `<p style="margin-top:20px;font-size:10px;text-align:center;">This is a computer-generated statement from ${SHOP.name}<br>For queries: ${SHOP.phone}</p>`;
+printHTML(html);
+}
+
+function printHTML(html) {
+const pa = document.getElementById('printArea');
+pa.innerHTML = html;
+pa.style.display = 'block';
+setTimeout(() => { window.print(); pa.style.display = 'none'; }, 300);
+}
+
+// ===================== KHATA PDF & WHATSAPP =====================
+
+/**
+ * ============================================================
+ * PROFESSIONAL PDF INVOICE GENERATOR
+ * Minimal, single-page, clean design
+ * ============================================================
+ */
+function exportKhataPDF(custId) {
+const custs = getCustomers();
+const c = custs.find(x=>x.id===custId);
+if (!c) return;
+
+// Get transactions sorted by date
+const txns = getTransactions().filter(t=>t.customerId===custId).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const totalU = txns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const totalP = txns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+const status = getCustomerStatus(c);
+
+// Limit transactions to fit single page (max ~20 rows for A4)
+const maxRows = 18;
+const displayTxns = txns.slice(-maxRows);
+const hasMoreTxns = txns.length > maxRows;
+
+// Determine balance status class
+const balanceClass = status === 'clear' ? 'cleared' : (status === 'overdue' ? 'overdue' : '');
+
+// Generate minimal single-page PDF HTML
+let html = `
+<div class="pdf-invoice">
+    <!-- Compact Header: Store Name + Date -->
+    <div class="invoice-header">
+        <div class="brand">
+            <h1>HASSAAN VARIETY STORE</h1>
+            <div class="urdu-title">حسان ورائٹی اسٹور</div>
+        </div>
+        <div class="meta">
+            <strong>Account Statement</strong><br>
+            ${new Date().toLocaleDateString('en-PK',{day:'2-digit',month:'short',year:'numeric'})} • ${new Date().toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'})}
+        </div>
+    </div>
+
+    <!-- Customer Info: Single Row -->
+    <div class="customer-info">
+        <div class="info-item">
+            <label>Customer</label>
+            <span>${c.fullName}</span>
+        </div>
+        <div class="info-item">
+            <label>S/O</label>
+            <span>${c.fatherName || '—'}</span>
+        </div>
+        <div class="info-item">
+            <label>Location</label>
+            <span>${c.mohalla || '—'}</span>
+        </div>
+        <div class="info-item">
+            <label>Phone</label>
+            <span>${c.mobile || '—'}</span>
+        </div>
+    </div>
+
+    <!-- Transaction Ledger Table -->
+    <table class="ledger-table">
+        <thead>
+            <tr>
+                <th style="width:70px;">Date</th>
+                <th>Description</th>
+                <th style="width:70px;">Credit (+)</th>
+                <th style="width:70px;">Paid (−)</th>
+                <th style="width:75px;">Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${hasMoreTxns ? `<tr style="background:#fef3c7;"><td colspan="5" style="text-align:center;font-size:8px;color:#92400e;padding:3px;">... ${txns.length - maxRows} earlier transaction(s) not shown ...</td></tr>` : ''}
+            ${displayTxns.length === 0 ? '<tr><td colspan="5" style="text-align:center;color:#999;padding:15px;">No transactions recorded</td></tr>' : 
+            displayTxns.map(t => {
+                const isUdhaar = t.type === 'udhaar';
+                // Compact description
+                let desc = isUdhaar 
+                    ? (t.items||[]).map(i => i.name).join(', ')
+                    : (t.paymentMethod || 'Payment');
+                if (desc.length > 30) desc = desc.substring(0,28) + '...';
+                
+                return `<tr>
+                    <td>${formatDateShort(t.date)}</td>
+                    <td class="desc">${desc}</td>
+                    <td class="credit">${isUdhaar ? formatRsShort(t.total) : ''}</td>
+                    <td class="payment">${!isUdhaar ? formatRsShort(t.amount) : ''}</td>
+                    <td style="font-weight:600;">${formatRsShort(t.newBalance)}</td>
+                </tr>`;
+            }).join('')}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2" style="text-align:left;">TOTAL</td>
+                <td>${formatRsShort(totalU)}</td>
+                <td>${formatRsShort(totalP)}</td>
+                <td>${formatRsShort(c.outstandingBalance)}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Outstanding Balance Banner -->
+    <div class="balance-banner ${balanceClass}">
+        <div class="label">
+            ${status === 'clear' ? '✓ ACCOUNT CLEARED' : (status === 'overdue' ? '⚠ PAYMENT OVERDUE' : 'OUTSTANDING BALANCE')}
+        </div>
+        <div class="amount">${formatRs(c.outstandingBalance)}</div>
+    </div>
+
+    <!-- Compact Footer -->
+    <div class="invoice-footer">
+        <div class="payment-info">
+            <span>EasyPaisa: ${SHOP.easypaisa}</span>
+            <span>JazzCash: ${SHOP.jazzcash}</span>
+        </div>
+        <div>
+            📞 ${SHOP.phone} | ${SHOP.address.split(',')[0]}
+        </div>
+    </div>
+</div>`;
+
+printHTML(html);
+addAudit('EXPORT_PDF', `Statement for ${c.fullName}`);
+showToast('📄 PDF generated!', 'success');
+}
+
+/**
+ * Format date in short form for PDF (e.g., "25 Jun")
+ */
+function formatDateShort(d) {
+    if (!d) return '—';
+    try {
+        const date = new Date(d);
+        return date.toLocaleDateString('en-PK', {day:'2-digit', month:'short'});
+    } catch(e) {
+        return d;
+    }
+}
+
+/**
+ * Format currency in short form for PDF (e.g., "1,250")
+ */
+function formatRsShort(n) {
+    if (n === 0 || n === null || n === undefined) return '—';
+    return Number(n).toLocaleString('en-PK');
+}
+
+/**
+ * ============================================================
+ * ONE-CLICK WHATSAPP REMINDER SYSTEM
+ * Multi-language support (English & Urdu)
+ * ============================================================
+ */
+
+// Reminder message templates
+const REMINDER_TEMPLATES = {
+    en: {
+        label: 'English',
+        message: (name, amount) => `Dear ${name},
+
+This is a friendly reminder from *Hassaan Variety Store* 🏪
+
+Your current outstanding balance is: *${amount}*
+
+Please settle your khata at your earliest convenience.
+
+💳 *Payment Options:*
+💚 EasyPaisa: ${SHOP.easypaisa}
+💛 JazzCash: ${SHOP.jazzcash}
+🏪 Or visit us at the shop
+
+Thank you for your continued trust! 🙏
+
+_${SHOP.name}_
+_${SHOP.address}_
+📞 ${SHOP.phone}`
+    },
+    ur: {
+        label: 'اردو',
+        message: (name, amount) => `محترم ${name}،
+
+حسان ورائٹی اسٹور کی طرف سے ایک دوستانہ یاددہانی 🏪
+
+آپ کے کھاتے کا موجودہ بقیہ بیلنس *${amount}* ہے۔
+
+براہ کرم جلد از جلد رقم جمع کروائیں۔
+
+💳 *ادائیگی کے طریقے:*
+💚 ایزی پیسہ: ${SHOP.easypaisa}
+💛 جیز کیش: ${SHOP.jazzcash}
+🏪 یا ہماری دکان پر تشریف لائیں
+
+آپ کے اعتماد کا شکریہ! 🙏
+
+_${SHOP.name}_
+_${SHOP.urdu}_
+📞 ${SHOP.phone}`
+    }
+};
+
+// Current reminder language (stored per session)
+let currentReminderLang = 'en';
+
+/**
+ * Opens the reminder modal with language toggle and preview
+ * @param {string} custId - Customer ID
+ */
+function openReminderModal(custId) {
+    const c = getCustomers().find(x => x.id === custId);
+    if (!c) return;
+    
+    if (c.outstandingBalance <= 0) {
+        showToast('✅ This customer has no outstanding balance!', 'info');
+        return;
+    }
+    
+    const status = getCustomerStatus(c);
+    const statusColor = status === 'overdue' ? 'var(--danger)' : 'var(--warning)';
+    const statusText = status === 'overdue' ? '⚠️ OVERDUE' : '⏳ Active Balance';
+    
+    showModal(`
+        <h2>📱 Send Payment Reminder</h2>
+        
+        <div class="glass-card mb-4" style="background:rgba(255,255,255,0.04);padding:12px;">
+            <div class="flex justify-between items-center">
+                <div>
+                    <strong>${c.fullName}</strong><br>
+                    <span class="text-sm text-secondary-c">${c.mohalla || ''}</span>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:20px;font-weight:700;color:${statusColor};">${formatRs(c.outstandingBalance)}</div>
+                    <span class="text-sm" style="color:${statusColor};">${statusText}</span>
+                </div>
+            </div>
+        </div>
+        
+        <label class="text-sm mb-2" style="display:block;color:var(--primary-sky);">Select Message Language:</label>
+        <div class="reminder-lang-toggle">
+            <button class="reminder-lang-btn ${currentReminderLang === 'en' ? 'active' : ''}" onclick="switchReminderLang('en', '${custId}')">
+                🇬🇧 English
+            </button>
+            <button class="reminder-lang-btn ${currentReminderLang === 'ur' ? 'active' : ''}" onclick="switchReminderLang('ur', '${custId}')">
+                🇵🇰 اردو
+            </button>
+        </div>
+        
+        <label class="text-sm mb-2" style="display:block;color:var(--primary-sky);">Message Preview:</label>
+        <div class="reminder-preview ${currentReminderLang === 'ur' ? 'urdu' : ''}" id="reminderPreview">
+            ${REMINDER_TEMPLATES[currentReminderLang].message(c.fullName, formatRs(c.outstandingBalance))}
+        </div>
+        
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-reminder" onclick="sendReminder('${custId}')">
+                📱 Send via WhatsApp
+            </button>
+        </div>
+    `);
+}
+
+/**
+ * Switches the reminder language and updates preview
+ * @param {string} lang - Language code ('en' or 'ur')
+ * @param {string} custId - Customer ID
+ */
+function switchReminderLang(lang, custId) {
+    currentReminderLang = lang;
+    const c = getCustomers().find(x => x.id === custId);
+    if (!c) return;
+    
+    // Update button states
+    document.querySelectorAll('.reminder-lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Update preview
+    const preview = document.getElementById('reminderPreview');
+    preview.className = 'reminder-preview ' + (lang === 'ur' ? 'urdu' : '');
+    preview.textContent = REMINDER_TEMPLATES[lang].message(c.fullName, formatRs(c.outstandingBalance));
+}
+
+/**
+ * Sends the reminder via WhatsApp
+ * @param {string} custId - Customer ID
+ */
+function sendReminder(custId) {
+    const c = getCustomers().find(x => x.id === custId);
+    if (!c) return;
+    
+    const phone = (c.whatsapp || c.mobile || '').replace(/^0/, '92').replace(/[^0-9]/g, '');
+    
+    if (!phone) {
+        showToast('⚠️ No phone number found for this customer!', 'error');
+        return;
+    }
+    
+    const message = REMINDER_TEMPLATES[currentReminderLang].message(c.fullName, formatRs(c.outstandingBalance));
+    const encodedMessage = encodeURIComponent(message);
+    const waUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+    
+    // Open WhatsApp
+    window.open(waUrl, '_blank');
+    
+    // Log the action
+    addAudit('REMINDER_SENT', `${currentReminderLang.toUpperCase()} reminder to ${c.fullName}`);
+    
+    closeModal();
+    showToast(`✅ Reminder sent to ${c.fullName}!`, 'success');
+}
+
+/**
+ * Quick reminder - sends directly without modal (uses current language)
+ * @param {string} custId - Customer ID
+ */
+function sendQuickReminder(custId) {
+    const c = getCustomers().find(x => x.id === custId);
+    if (!c) return;
+    
+    if (c.outstandingBalance <= 0) {
+        showToast('✅ No balance due!', 'info');
+        return;
+    }
+    
+    const phone = (c.whatsapp || c.mobile || '').replace(/^0/, '92').replace(/[^0-9]/g, '');
+    
+    if (!phone) {
+        showToast('⚠️ No phone number!', 'error');
+        return;
+    }
+    
+    const message = REMINDER_TEMPLATES[currentReminderLang].message(c.fullName, formatRs(c.outstandingBalance));
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+    addAudit('QUICK_REMINDER', `Sent to ${c.fullName}`);
+    showToast('📱 Reminder sent!', 'success');
+}
+
+/**
+ * Bulk reminder - shows customers with balances for bulk messaging
+ */
+function openBulkReminderModal() {
+    const custs = getCustomers().filter(c => c.outstandingBalance > 0 && !c.isBlacklisted);
+    
+    if (custs.length === 0) {
+        showToast('✅ No customers have outstanding balances!', 'info');
+        return;
+    }
+    
+    const overdueCount = custs.filter(c => getCustomerStatus(c) === 'overdue').length;
+    const activeCount = custs.length - overdueCount;
+    
+    showModal(`
+        <h2>📢 Bulk Reminders</h2>
+        
+        <div class="stats-grid mb-4" style="grid-template-columns: 1fr 1fr;">
+            <div class="stat-card stat-grad-4" style="padding:12px;cursor:default;">
+                <div class="stat-value" style="font-size:20px;">${overdueCount}</div>
+                <div class="stat-label">Overdue</div>
+            </div>
+            <div class="stat-card stat-grad-5" style="padding:12px;cursor:default;">
+                <div class="stat-value" style="font-size:20px;">${activeCount}</div>
+                <div class="stat-label">Active</div>
+            </div>
+        </div>
+        
+        <p class="text-sm text-secondary-c mb-4">Select customers to send reminders:</p>
+        
+        <div style="max-height:250px;overflow-y:auto;margin-bottom:16px;">
+            ${custs.map(c => {
+                const status = getCustomerStatus(c);
+                const statusColor = status === 'overdue' ? 'var(--danger)' : 'var(--warning)';
+                return `
+                <label class="flex items-center gap-3" style="padding:10px;border-radius:8px;background:rgba(255,255,255,0.03);margin-bottom:6px;cursor:pointer;">
+                    <input type="checkbox" class="bulk-reminder-check" value="${c.id}" ${c.whatsapp || c.mobile ? 'checked' : 'disabled'} style="width:18px;height:18px;accent-color:var(--secondary);">
+                    <div style="flex:1;">
+                        <strong>${c.fullName}</strong>
+                        ${!c.whatsapp && !c.mobile ? '<span class="text-danger text-sm"> (No phone)</span>' : ''}
+                    </div>
+                    <span style="color:${statusColor};font-weight:600;">${formatRs(c.outstandingBalance)}</span>
+                </label>`;
+            }).join('')}
+        </div>
+        
+        <div class="reminder-lang-toggle mb-4">
+            <button class="reminder-lang-btn ${currentReminderLang === 'en' ? 'active' : ''}" onclick="currentReminderLang='en';this.classList.add('active');this.nextElementSibling.classList.remove('active');">
+                🇬🇧 English
+            </button>
+            <button class="reminder-lang-btn ${currentReminderLang === 'ur' ? 'active' : ''}" onclick="currentReminderLang='ur';this.classList.add('active');this.previousElementSibling.classList.remove('active');">
+                🇵🇰 اردو
+            </button>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-reminder" onclick="sendBulkReminders()">
+                📱 Send to Selected
+            </button>
+        </div>
+    `);
+}
+
+/**
+ * Sends reminders to all selected customers
+ */
+function sendBulkReminders() {
+    const checkboxes = document.querySelectorAll('.bulk-reminder-check:checked');
+    const custIds = Array.from(checkboxes).map(cb => cb.value);
+    
+    if (custIds.length === 0) {
+        showToast('⚠️ Please select at least one customer!', 'error');
+        return;
+    }
+    
+    let sentCount = 0;
+    const custs = getCustomers();
+    
+    custIds.forEach((custId, index) => {
+        const c = custs.find(x => x.id === custId);
+        if (!c) return;
+        
+        const phone = (c.whatsapp || c.mobile || '').replace(/^0/, '92').replace(/[^0-9]/g, '');
+        if (!phone) return;
+        
+        // Stagger the opening to prevent browser blocking
+        setTimeout(() => {
+            const message = REMINDER_TEMPLATES[currentReminderLang].message(c.fullName, formatRs(c.outstandingBalance));
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            sentCount++;
+        }, index * 500);
+    });
+    
+    addAudit('BULK_REMINDER', `Sent to ${custIds.length} customers`);
+    closeModal();
+    showToast(`📱 Opening WhatsApp for ${custIds.length} customers...`, 'success');
+}
+
+function shareKhataWhatsApp(custId) {
+const custs = getCustomers();
+const c = custs.find(x=>x.id===custId);
+if (!c) return;
+const txns = getTransactions().filter(t=>t.customerId===custId).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+const totalU = txns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const totalP = txns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+const last5 = txns.slice(0,5).map(t => {
+const isU = t.type==='udhaar';
+return `${isU?'📝':'💰'} ${formatDate(t.date)} - ${t.receiptNo} - ${formatRs(isU?t.total:t.amount)}`;
+}).join('\n');
+const status = getCustomerStatus(c);
+
+const msg = `*${SHOP.name}* 🏪
+_${SHOP.urdu}_
+📍 Chattal, Chakwal | ☎️ ${SHOP.phone}
+
+━━━━━━━━━━━━━━━━━━━━━━
+📋 *ACCOUNT STATEMENT*
+━━━━━━━━━━━━━━━━━━━━━━
+👤 Customer: ${c.fullName}
+👨 Father: ${c.fatherName||'-'}
+📍 Mohalla: ${c.mohalla||'-'}
+
+*Summary:*
+Total Udhaar:    ${formatRs(totalU)}
+Total Paid:      ${formatRs(totalP)}
+*Balance:        ${formatRs(c.outstandingBalance)}*
+
+*Recent Transactions:*
+${last5||'None'}
+
+${status==='overdue'?'⚠️ *This account is OVERDUE*\nPlease clear at earliest.\n':''}
+💳 Pay via EasyPaisa/JazzCash: ${SHOP.easypaisa}
+
+_Statement generated: ${new Date().toLocaleString()}_
+_${SHOP.name} — Chattal, Chakwal_`;
+
+const phone = (c.whatsapp || c.mobile || '').replace(/^0/, '92');
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ===================== SETTINGS =====================
+function renderSettings() {
+const log = getAuditLog();
+document.getElementById('auditLogList').innerHTML = log.length ?
+log.slice(0,50).map(e => `<div class="audit-entry"><span style="color:var(--primary);">${new Date(e.time).toLocaleString()}</span> — <strong>${e.action}</strong>: ${e.detail||''}</div>`).join('') :
+'<p class="text-sm text-secondary-c">No audit entries</p>';
+
+document.getElementById('settingDueDays').value = getSetting('defaultDueDays', 30);
+document.getElementById('settingCurrency').value = getSetting('currency', 'Rs.');
+
+let totalSize = 0;
+for (let key in localStorage) { if (key.startsWith('hvs_')) totalSize += (localStorage[key]||'').length; }
+document.getElementById('dataSize').textContent = (totalSize / 1024).toFixed(1);
+}
+
+// ===================== BACKUP =====================
+function renderBackupStats() {
+const custs = getCustomers();
+const txns = getTransactions();
+let totalSize = 0;
+for (let key in localStorage) { if (key.startsWith('hvs_')) totalSize += (localStorage[key]||'').length; }
+document.getElementById('backupStats').innerHTML = `
+<p>👥 Total Customers: ${custs.length}</p>
+<p>📋 Total Transactions: ${txns.length}</p>
+<p>💾 Data Size: ${(totalSize/1024).toFixed(1)} KB</p>
+<p>📅 Current Date: ${formatDate(today())}</p>`;
+}
+
+function exportJSON() {
+const data = {
+customers: getCustomers(),
+transactions: getTransactions(),
+settings: ls('hvs_settings'),
+receiptCounter: getReceiptCounter(),
+paymentCounter: getPaymentCounter(),
+auditLog: getAuditLog(),
+itemSuggestions: getItemSuggestions(),
+exportDate: new Date().toISOString(),
+shopName: SHOP.name
+};
+const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `HVS_Backup_${today()}.json`;
+a.click();
+showToast('Backup exported! 💾');
+addAudit('EXPORT', 'JSON backup');
+}
+
+function exportCSV() {
+const custs = getCustomers();
+let csv = 'Name,Father,Mohalla,Mobile,WhatsApp,Tags,Balance,Status,Date Added\n';
+custs.forEach(c => {
+csv += `"${c.fullName}","${c.fatherName||''}","${c.mohalla||''}","${c.mobile||''}","${c.whatsapp||''}","${(c.tags||[]).join(';')}",${c.outstandingBalance},"${getCustomerStatus(c)}","${c.dateAdded}"\n`;
+});
+const blob = new Blob([csv], {type:'text/csv'});
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `HVS_Customers_${today()}.csv`;
+a.click();
+showToast('CSV exported! 📊');
+}
+
+function importJSON(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(e) {
+try {
+const data = JSON.parse(e.target.result);
+if (!data.customers || !data.transactions) { showToast('Invalid backup file', 'error'); return; }
+if (!confirm('⚠️ This will replace ALL existing data. Continue?')) return;
+setCustomers(data.customers);
+setTransactions(data.transactions);
+if (data.settings) ls('hvs_settings', data.settings);
+if (data.receiptCounter) setReceiptCounter(data.receiptCounter);
+if (data.paymentCounter) setPaymentCounter(data.paymentCounter);
+if (data.auditLog) ls('hvs_audit_log', data.auditLog);
+if (data.itemSuggestions) ls('hvs_item_suggestions', data.itemSuggestions);
+addAudit('IMPORT', 'JSON backup restored');
+showToast('Data restored successfully! 🎉');
+showConfetti();
+refreshDashboard();
+} catch(err) {
+showToast('Error reading file: ' + err.message, 'error');
+}
+};
+reader.readAsText(file);
+event.target.value = '';
+}
+
+// ===================== COUNT UP ANIMATION =====================
+function animateValue(el, start, end, duration) {
+if (start === end) return;
+const range = end - start;
+const startTime = performance.now();
+const currency = getSetting('currency','Rs.');
+function step(timestamp) {
+const progress = Math.min((timestamp - startTime) / duration, 1);
+const eased = 1 - Math.pow(1 - progress, 3);
+const current = Math.floor(start + range * eased);
+el.textContent = currency + ' ' + current.toLocaleString();
+if (progress < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}
+
+// ===================== CUSTOMER PHOTO (Camera) =====================
+function takePhoto(custId) {
+const input = document.createElement('input');
+input.type = 'file';
+input.accept = 'image/*';
+input.capture = 'environment';
+input.onchange = (e) => {
+const file = e.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = (ev) => {
+const custs = getCustomers();
+const c = custs.find(x=>x.id===custId);
+if (c) {
+// Compress to thumbnail
+const img = new Image();
+img.onload = () => {
+const canvas = document.createElement('canvas');
+const size = 100;
+canvas.width = size;
+canvas.height = size;
+const ctx = canvas.getContext('2d');
+const minDim = Math.min(img.width, img.height);
+ctx.drawImage(img, (img.width-minDim)/2, (img.height-minDim)/2, minDim, minDim, 0, 0, size, size);
+c.photo = canvas.toDataURL('image/jpeg', 0.6);
+setCustomers(custs);
+showToast('Photo saved!');
+if (document.getElementById('page-khata').classList.contains('active')) openKhata(custId);
+};
+img.src = ev.target.result;
+}
+};
+reader.readAsDataURL(file);
+};
+input.click();
+}
+
+// ===================== TODAY CLOSING REPORT =====================
+function todayClosingReport() {
+const custs = getCustomers();
+const txns = getTransactions();
+const td = today();
+const dayTxns = txns.filter(t=>t.date===td);
+const udhaar = dayTxns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const payments = dayTxns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+const totalOut = custs.reduce((s,c)=>s+c.outstandingBalance,0);
+
+const msg = `*${SHOP.name}* 🏪
+━━━━━━━━━━━━━━━━━━━━━━
+📊 *DAILY CLOSING REPORT*
+━━━━━━━━━━━━━━━━━━━━━━
+📅 Date: ${formatDate(td)}
+
+📝 Udhaar Added: ${formatRs(udhaar)}
+💰 Payments Received: ${formatRs(payments)}
+📊 Net: ${formatRs(udhaar - payments)}
+📋 Transactions: ${dayTxns.length}
+
+💳 Total Outstanding: ${formatRs(totalOut)}
+👥 Total Customers: ${custs.length}
+━━━━━━━━━━━━━━━━━━━━━━
+_${SHOP.name} | ${SHOP.phone}_`;
+
+showModal(`<h2>📊 Today's Closing Report</h2>
+<div class="glass-card mb-4" style="background:rgba(255,255,255,0.04);">
+<div class="flex justify-between mb-2"><span>Udhaar Added:</span><span class="text-danger font-bold">${formatRs(udhaar)}</span></div>
+<div class="flex justify-between mb-2"><span>Payments Received:</span><span class="text-success font-bold">${formatRs(payments)}</span></div>
+<div class="flex justify-between mb-2"><span>Net:</span><span class="font-bold">${formatRs(udhaar-payments)}</span></div>
+<div class="flex justify-between mb-2"><span>Transactions:</span><span>${dayTxns.length}</span></div>
+<hr style="border-color:var(--card-border);margin:8px 0;">
+<div class="flex justify-between font-bold"><span>Total Outstanding:</span><span class="text-warning">${formatRs(totalOut)}</span></div>
+</div>
+${dayTxns.length ? '<h3 class="mb-2 text-sm">Transactions:</h3>' + dayTxns.map(t=>{
+const c = custs.find(x=>x.id===t.customerId);
+const isU = t.type==='udhaar';
+return '<div class="flex justify-between text-sm" style="padding:4px 0;border-bottom:1px solid var(--card-border);"><span>'+( c?c.fullName:'?')+' ('+t.receiptNo+')</span><span class="'+(isU?'text-danger':'text-success')+'">'+(isU?'+':'-')+formatRs(isU?t.total:t.amount)+'</span></div>';
+}).join('') : ''}
+<div class="modal-actions">
+<button class="btn btn-outline" onclick="closeModal()">Close</button>
+<button class="btn btn-success" onclick="shareClosingReportWA()">📱 Share WhatsApp</button>
+<button class="btn btn-primary" onclick="printReport('daily');closeModal();">🖨️ Print</button>
+</div>`);
+}
+
+function shareClosingReportWA() {
+const custs = getCustomers();
+const txns = getTransactions();
+const td = today();
+const dayTxns = txns.filter(t=>t.date===td);
+const udhaar = dayTxns.filter(t=>t.type==='udhaar').reduce((s,t)=>s+(t.total||0),0);
+const payments = dayTxns.filter(t=>t.type==='payment').reduce((s,t)=>s+(t.amount||0),0);
+const totalOut = custs.reduce((s,c)=>s+c.outstandingBalance,0);
+const msg = '*' + SHOP.name + '* \u{1F3EA}\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u{1F4CA} *DAILY CLOSING REPORT*\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u{1F4C5} Date: ' + formatDate(td) + '\n\n\u{1F4DD} Udhaar Added: ' + formatRs(udhaar) + '\n\u{1F4B0} Payments Received: ' + formatRs(payments) + '\n\u{1F4CA} Net: ' + formatRs(udhaar - payments) + '\n\u{1F4CB} Transactions: ' + dayTxns.length + '\n\n\u{1F4B3} Total Outstanding: ' + formatRs(totalOut) + '\n\u{1F465} Total Customers: ' + custs.length + '\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n_' + SHOP.name + ' | ' + SHOP.phone + '_';
+window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+closeModal();
+}
+
+// ===================== INIT =====================
+function init() {
+// Check authentication first
+checkAuthOnLoad();
+
+// Initialize app data and UI
+initSampleData();
+applyLanguage();
+updateClock();
+setInterval(updateClock, 1000);
+refreshDashboard();
+
+// Resize chart handler
+window.addEventListener('resize', () => { 
+    if (document.getElementById('page-dashboard').classList.contains('active')) drawBarChart(); 
+});
+
+// Keyboard shortcut for logout (Ctrl/Cmd + L)
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'l') {
+        e.preventDefault();
+        if (isAuthenticated()) {
+            handleLogout();
+        }
+    }
+});
+
+// Handle Enter key on login form
+document.getElementById('loginForm').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('loginBtn').click();
+    }
+});
+}
+
+init();
+</script>
+</body>
+</html>
